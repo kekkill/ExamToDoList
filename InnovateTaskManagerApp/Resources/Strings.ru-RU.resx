@@ -1,0 +1,429 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_AccessDenied" xml:space="preserve">
+    <value>Доступ запрещён.</value>
+  </data>
+  <data name="Common_Apply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="Common_AssignedTo" xml:space="preserve">
+    <value>Назначено</value>
+  </data>
+  <data name="Common_AssignedWorker" xml:space="preserve">
+    <value>Назначенный исполнитель</value>
+  </data>
+  <data name="Common_BackToLogin" xml:space="preserve">
+    <value>Назад ко входу</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Common_ClearSelection" xml:space="preserve">
+    <value>Снять выделение</value>
+  </data>
+  <data name="Common_Completed" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="Common_ConfirmPassword" xml:space="preserve">
+    <value>Подтвердите пароль</value>
+  </data>
+  <data name="Common_Create" xml:space="preserve">
+    <value>Создать</value>
+  </data>
+  <data name="Common_Created" xml:space="preserve">
+    <value>Создано</value>
+  </data>
+  <data name="Common_CreatedBy" xml:space="preserve">
+    <value>Создал</value>
+  </data>
+  <data name="Common_Creating" xml:space="preserve">
+    <value>Создание записи...</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Common_Deleting" xml:space="preserve">
+    <value>Удаление записи...</value>
+  </data>
+  <data name="Common_Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Common_DueDate" xml:space="preserve">
+    <value>Срок</value>
+  </data>
+  <data name="Common_English" xml:space="preserve">
+    <value>Английский</value>
+  </data>
+  <data name="Common_FillAllFields" xml:space="preserve">
+    <value>Заполните все поля.</value>
+  </data>
+  <data name="Common_Id" xml:space="preserve">
+    <value>Порядковый номер</value>
+  </data>
+  <data name="Common_Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Common_Level" xml:space="preserve">
+    <value>Уровень</value>
+  </data>
+  <data name="Common_Load" xml:space="preserve">
+    <value>Загрузить</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="Common_Login" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Common_NoData" xml:space="preserve">
+    <value>Нет данных.</value>
+  </data>
+  <data name="Common_NoSelection" xml:space="preserve">
+    <value>Ничего не выбрано.</value>
+  </data>
+  <data name="Common_OperationCompleted" xml:space="preserve">
+    <value>Операция выполнена успешно.</value>
+  </data>
+  <data name="Common_OperationFailed" xml:space="preserve">
+    <value>Операция завершилась с ошибкой.</value>
+  </data>
+  <data name="Common_Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="Common_PasswordsDoNotMatch" xml:space="preserve">
+    <value>Пароли не совпадают.</value>
+  </data>
+  <data name="Common_Priority" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="Common_Process" xml:space="preserve">
+    <value>Процесс</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Common_Refreshing" xml:space="preserve">
+    <value>Обновление данных...</value>
+  </data>
+  <data name="Common_Register" xml:space="preserve">
+    <value>Регистрация</value>
+  </data>
+  <data name="Common_Russian" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="Common_Saving" xml:space="preserve">
+    <value>Сохранение...</value>
+  </data>
+  <data name="Common_SelectLanguage" xml:space="preserve">
+    <value>Выбор языка</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="Common_Title" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Common_UnknownError" xml:space="preserve">
+    <value>Неизвестная ошибка.</value>
+  </data>
+  <data name="Common_Update" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Common_Updated" xml:space="preserve">
+    <value>Обновлено</value>
+  </data>
+  <data name="Common_Updating" xml:space="preserve">
+    <value>Обновление записи...</value>
+  </data>
+  <data name="Common_UserName" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="DebugView_Ping" xml:space="preserve">
+    <value>Пинг</value>
+  </data>
+  <data name="DebugView_Subtitle" xml:space="preserve">
+    <value>Проверка доступа к API</value>
+  </data>
+  <data name="DebugView_Title" xml:space="preserve">
+    <value>Проверка сервиса</value>
+  </data>
+  <data name="DebugView_WhoAmI" xml:space="preserve">
+    <value>Кто я</value>
+  </data>
+  <data name="Debug_Status_Pinging" xml:space="preserve">
+    <value>Проверка сервиса...</value>
+  </data>
+  <data name="Debug_Status_WhoAmI" xml:space="preserve">
+    <value>Получение текущего пользователя...</value>
+  </data>
+  <data name="LoginWindow_ChangeLanguage" xml:space="preserve">
+    <value>Сменить язык</value>
+  </data>
+  <data name="LoginWindow_Header" xml:space="preserve">
+    <value>Вход</value>
+  </data>
+  <data name="LoginWindow_Subtitle" xml:space="preserve">
+    <value>Введите данные аккаунта, чтобы продолжить.</value>
+  </data>
+  <data name="LoginWindow_Title" xml:space="preserve">
+    <value>Вход</value>
+  </data>
+  <data name="Login_Error_InvalidCredentials" xml:space="preserve">
+    <value>Неверное имя пользователя или пароль.</value>
+  </data>
+  <data name="Login_Error_Unexpected" xml:space="preserve">
+    <value>Не удалось выполнить вход.</value>
+  </data>
+  <data name="MainWindow_ChangeLanguage" xml:space="preserve">
+    <value>Сменить язык</value>
+  </data>
+  <data name="MainWindow_TabDebug" xml:space="preserve">
+    <value>Отладка</value>
+  </data>
+  <data name="MainWindow_TabPriorities" xml:space="preserve">
+    <value>Приоритеты</value>
+  </data>
+  <data name="MainWindow_TabProcesses" xml:space="preserve">
+    <value>Процессы</value>
+  </data>
+  <data name="MainWindow_TabTasks" xml:space="preserve">
+    <value>Задачи</value>
+  </data>
+  <data name="MainWindow_Title" xml:space="preserve">
+    <value>Менеджер задач</value>
+  </data>
+  <data name="PrioritiesView_Subtitle" xml:space="preserve">
+    <value>Управление доступными уровнями приоритета для задач.</value>
+  </data>
+  <data name="PrioritiesView_Title" xml:space="preserve">
+    <value>Приоритеты</value>
+  </data>
+  <data name="Priorities_Status_Created" xml:space="preserve">
+    <value>Приоритет создан.</value>
+  </data>
+  <data name="Priorities_Status_CreateFailed" xml:space="preserve">
+    <value>Не удалось создать приоритет.</value>
+  </data>
+  <data name="Priorities_Status_Loading" xml:space="preserve">
+    <value>Загрузка приоритетов...</value>
+  </data>
+  <data name="ProcessesView_NewProcess" xml:space="preserve">
+    <value>Новый процесс</value>
+  </data>
+  <data name="ProcessesView_ProcessesCountLabel" xml:space="preserve">
+    <value>Процессов:</value>
+  </data>
+  <data name="ProcessesView_RoleHint" xml:space="preserve">
+    <value>Только администратор может создавать, обновлять и удалять процессы. Остальные роли могут только просматривать.</value>
+  </data>
+  <data name="ProcessesView_SelectedProcess" xml:space="preserve">
+    <value>Выбранный процесс</value>
+  </data>
+  <data name="ProcessesView_SelectedProcessHint" xml:space="preserve">
+    <value>Выберите строку в таблице и редактируйте ее здесь.</value>
+  </data>
+  <data name="ProcessesView_SelectedProcessTasks" xml:space="preserve">
+    <value>Задачи выбранного процесса</value>
+  </data>
+  <data name="ProcessesView_Subtitle" xml:space="preserve">
+    <value>Создавайте, редактируйте и просматривайте процессы.</value>
+  </data>
+  <data name="ProcessesView_TaskCount" xml:space="preserve">
+    <value>Кол-во задач</value>
+  </data>
+  <data name="ProcessesView_TasksCountLabel" xml:space="preserve">
+    <value>Задач:</value>
+  </data>
+  <data name="ProcessesView_Title" xml:space="preserve">
+    <value>Процессы</value>
+  </data>
+  <data name="Processes_Status_Created" xml:space="preserve">
+    <value>Процесс создан.</value>
+  </data>
+  <data name="Processes_Status_Deleted" xml:space="preserve">
+    <value>Процесс удалён.</value>
+  </data>
+  <data name="Processes_Status_Loading" xml:space="preserve">
+    <value>Загрузка процессов...</value>
+  </data>
+  <data name="Processes_Status_Updated" xml:space="preserve">
+    <value>Процесс обновлён.</value>
+  </data>
+  <data name="RegisterWindow_ChangeLanguage" xml:space="preserve">
+    <value>Сменить язык</value>
+  </data>
+  <data name="RegisterWindow_Header" xml:space="preserve">
+    <value>Создать аккаунт</value>
+  </data>
+  <data name="RegisterWindow_Subtitle" xml:space="preserve">
+    <value>Зарегистрируйте нового пользователя, чтобы продолжить.</value>
+  </data>
+  <data name="RegisterWindow_Title" xml:space="preserve">
+    <value>Создать аккаунт</value>
+  </data>
+  <data name="Register_Error_ConfirmRequired" xml:space="preserve">
+    <value>Подтвердите пароль.</value>
+  </data>
+  <data name="Register_Error_PasswordRequired" xml:space="preserve">
+    <value>Пароль обязателен.</value>
+  </data>
+  <data name="Register_Error_Unexpected" xml:space="preserve">
+    <value>Не удалось зарегистрировать пользователя.</value>
+  </data>
+  <data name="Register_Error_UserNameRequired" xml:space="preserve">
+    <value>Имя пользователя обязательно.</value>
+  </data>
+  <data name="TasksView_NewTask" xml:space="preserve">
+    <value>Новая задача</value>
+  </data>
+  <data name="TasksView_RoleHint" xml:space="preserve">
+    <value>Исполнители могут назначать задачи только себе. Менеджеры и администраторы могут назначать любого исполнителя.</value>
+  </data>
+  <data name="TasksView_SelectedTask" xml:space="preserve">
+    <value>Выбранная задача</value>
+  </data>
+  <data name="TasksView_SelectedTaskHint" xml:space="preserve">
+    <value>Выберите строку в таблице и редактируйте ее здесь.</value>
+  </data>
+  <data name="TasksView_Subtitle" xml:space="preserve">
+    <value>Создавайте задачи, обновляйте их и отслеживайте текущий статус.</value>
+  </data>
+  <data name="TasksView_TasksCountLabel" xml:space="preserve">
+    <value>Задач:</value>
+  </data>
+  <data name="TasksView_Title" xml:space="preserve">
+    <value>Задачи</value>
+  </data>
+  <data name="Tasks_Status_Created" xml:space="preserve">
+    <value>Задача создана.</value>
+  </data>
+  <data name="Tasks_Status_Deleted" xml:space="preserve">
+    <value>Задача удалена.</value>
+  </data>
+  <data name="Tasks_Status_Loading" xml:space="preserve">
+    <value>Загрузка задач...</value>
+  </data>
+  <data name="Tasks_Status_Updated" xml:space="preserve">
+    <value>Задача обновлена.</value>
+  </data>
+</root>
