@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using Client.UI.ViewModels;
+using Client.Resources;
 
 namespace Client.UI.Views;
 
@@ -22,7 +23,7 @@ public partial class TaskEditorWindow : Window
     {
         if (!_viewModel.Validate(out var message))
         {
-            MessageBox.Show(this, message, "Task", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, message, Strings.MessageBox_Task, MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 

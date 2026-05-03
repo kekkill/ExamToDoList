@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Client.Application.Interfaces;
 using Client.Application.Models;
+using Client.Resources;
 using Client.UI.Views;
 using Prism.Commands;
 using Prism.Mvvm;
@@ -35,13 +36,13 @@ public sealed class TasksViewModel : BindableBase
         DeleteTaskCommand = new DelegateCommand<object>(async value => await DeleteTaskAsync(value as TaskListItemModel));
         ShowInfoCommand = new DelegateCommand<object>(async value => await ShowInfoAsync(value as TaskListItemModel));
 
-        SearchStatusOptions.Add(new LookupItemModel { Id = 0, Name = "All statuses" });
+        SearchStatusOptions.Add(new LookupItemModel { Id = 0, Name = Strings.Common_AllStatuses });
         foreach (var status in TaskLists.Statuses)
         {
             SearchStatusOptions.Add(status);
         }
 
-        SearchPriorityOptions.Add(new LookupItemModel { Id = 0, Name = "All priorities" });
+        SearchPriorityOptions.Add(new LookupItemModel { Id = 0, Name = Strings.Common_AllPriorities });
         foreach (var priority in TaskLists.Priorities)
         {
             SearchPriorityOptions.Add(priority);
@@ -113,7 +114,7 @@ public sealed class TasksViewModel : BindableBase
         var employees = await _employeesClient.GetLookupAsync();
 
         SearchEmployeeOptions.Clear();
-        SearchEmployeeOptions.Add(new EmployeeLookupModel { Id = 0, Name = "All employees" });
+        SearchEmployeeOptions.Add(new EmployeeLookupModel { Id = 0, Name = Strings.Common_AllEmployees });
 
         foreach (var employee in employees)
         {

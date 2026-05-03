@@ -1,5 +1,6 @@
 ﻿using Client.Application.Interfaces;
 using Client.Application.Services;
+using Client.Resources;
 using Client.UI.ViewModels;
 using Client.UI.Views;
 using Microsoft.Extensions.Configuration;
@@ -25,12 +26,15 @@ public partial class App : PrismApplication
     protected override void OnStartup(StartupEventArgs e)
     {
         ShutdownMode = ShutdownMode.OnLastWindowClose;
+
+        LocalizationManager.ApplyStartupCulture();
+
         base.OnStartup(e);
     }
 
     protected override Window CreateShell()
     {
-        return Container.Resolve<LoginWindow>();
+        return Container.Resolve<LanguageSelectionWindow>();
     }
 
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
@@ -44,6 +48,7 @@ public partial class App : PrismApplication
         containerRegistry.RegisterSingleton<ITasksClient, TasksClient>();
         containerRegistry.RegisterSingleton<IMessageBoxService, MessageBoxService>();
         containerRegistry.RegisterSingleton<IFileDialogService, FileDialogService>();
+        containerRegistry.RegisterSingleton<ILocalizationService, LocalizationService>();
 
         containerRegistry.Register<LoginWindow>();
         containerRegistry.Register<RegisterWindow>();
@@ -55,6 +60,8 @@ public partial class App : PrismApplication
         containerRegistry.Register<EmployeesViewModel>();
         containerRegistry.Register<TasksViewModel>();
         containerRegistry.Register<MyTasksViewModel>();
+        containerRegistry.Register<LanguageSelectionWindow>();
+        containerRegistry.Register<LanguageSelectionWindowViewModel>();
     }
 
     private HttpClient CreateHttpClient()

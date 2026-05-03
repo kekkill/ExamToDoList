@@ -1,6 +1,9 @@
-﻿using Client.Application.Interfaces;
+﻿using System.Windows;
+using Client.Application.Interfaces;
+using Client.Resources;
 using Client.UI.Views;
 using Prism.Ioc;
+using WpfApplication = System.Windows.Application;
 
 namespace Client.Application.Services;
 
@@ -16,24 +19,33 @@ public sealed class WindowService : IWindowService
     public void OpenLoginWindow()
     {
         var window = _containerProvider.Resolve<LoginWindow>();
-        window.Show();
+        ShowAsMainWindow(window);
     }
 
     public void OpenMainWindow()
     {
         var window = _containerProvider.Resolve<MainWindow>();
-        window.Show();
+        ShowAsMainWindow(window);
     }
 
     public void OpenRegisterWindow()
     {
         var window = _containerProvider.Resolve<RegisterWindow>();
 
-        if (global::System.Windows.Application.Current.MainWindow is not null)
+        if (WpfApplication.Current.MainWindow is not null)
         {
-            window.Owner = global::System.Windows.Application.Current.MainWindow;
+            window.Owner = WpfApplication.Current.MainWindow;
         }
 
+        LocalizationManager.ApplyToWindow(window);
         window.ShowDialog();
+    }
+
+    private static void ShowAsMainWindow(Window window)
+    {
+        LocalizationManager.ApplyToWindow(window);
+
+        WpfApplication.Current.MainWindow = window;
+        window.Show();
     }
 }

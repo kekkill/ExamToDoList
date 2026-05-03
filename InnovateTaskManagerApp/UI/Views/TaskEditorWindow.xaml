@@ -1,6 +1,7 @@
 <Window x:Class="Client.UI.Views.TaskEditorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:Client.Resources"
         Title="{Binding WindowTitle, Mode=OneWay}"
         Width="850"
         Height="680"
@@ -43,7 +44,7 @@
 
                 <TextBlock Grid.Row="1"
                            Grid.Column="0"
-                           Text="Title"
+                           Text="{x:Static res:Strings.Common_Title}"
                            VerticalAlignment="Center"/>
 
                 <TextBox Grid.Row="1"
@@ -54,7 +55,7 @@
 
                 <TextBlock Grid.Row="2"
                            Grid.Column="0"
-                           Text="Employee"
+                           Text="{x:Static res:Strings.Common_Employee}"
                            VerticalAlignment="Top"
                            Margin="0,14,0,0"/>
 
@@ -88,12 +89,12 @@
                                      VerticalContentAlignment="Center"
                                      Text="{Binding EmployeeSearchText, UpdateSourceTrigger=PropertyChanged}"/>
 
-                            <Button Content="Search"
+                            <Button Content="{x:Static res:Strings.Common_Search}"
                                     Width="100"
                                     Height="32"
                                     Command="{Binding SearchEmployeesCommand}"/>
 
-                            <Button Content="Choose"
+                            <Button Content="{x:Static res:Strings.Common_Choose}"
                                     Width="100"
                                     Height="32"
                                     Margin="8,0,0,0"
@@ -109,7 +110,7 @@
                                   Height="220"
                                   MouseDoubleClick="EmployeeResultsGrid_MouseDoubleClick">
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Header="Avatar" Width="70">
+                                <DataGridTemplateColumn Header="{x:Static res:Strings.Common_Avatar}" Width="70">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border Width="42"
@@ -124,19 +125,19 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
 
-                                <DataGridTextColumn Header="Name"
+                                <DataGridTextColumn Header="{x:Static res:Strings.Common_Name}"
                                                     Binding="{Binding Name}"
                                                     Width="200"/>
 
-                                <DataGridTextColumn Header="Age"
+                                <DataGridTextColumn Header="{x:Static res:Strings.Common_Age}"
                                                     Binding="{Binding Age}"
                                                     Width="70"/>
 
-                                <DataGridTextColumn Header="Speciality"
+                                <DataGridTextColumn Header="{x:Static res:Strings.Common_Speciality}"
                                                     Binding="{Binding Speciality}"
                                                     Width="220"/>
 
-                                <DataGridTextColumn Header="Employment date"
+                                <DataGridTextColumn Header="{x:Static res:Strings.Common_EmploymentDate}"
                                                     Binding="{Binding EmploymentDate, StringFormat=d}"
                                                     Width="130"/>
                             </DataGrid.Columns>
@@ -146,7 +147,7 @@
 
                 <TextBlock Grid.Row="3"
                            Grid.Column="0"
-                           Text="Due date"
+                           Text="{x:Static res:Strings.Common_DueDate}"
                            VerticalAlignment="Center"
                            Margin="0,14,0,0"/>
 
@@ -157,7 +158,7 @@
 
                 <TextBlock Grid.Row="4"
                            Grid.Column="0"
-                           Text="Status"
+                           Text="{x:Static res:Strings.Common_Status}"
                            VerticalAlignment="Center"
                            Margin="0,14,0,0"/>
 
@@ -174,7 +175,7 @@
 
                 <TextBlock Grid.Row="5"
                            Grid.Column="0"
-                           Text="Priority"
+                           Text="{x:Static res:Strings.Common_Priority}"
                            VerticalAlignment="Center"
                            Margin="0,14,0,0"/>
 
@@ -191,7 +192,7 @@
 
                 <TextBlock Grid.Row="6"
                            Grid.Column="0"
-                           Text="Description"
+                           Text="{x:Static res:Strings.Common_Description}"
                            VerticalAlignment="Top"
                            Margin="0,14,0,0"/>
 
@@ -209,14 +210,14 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Margin="0,14,0,0">
-            <Button Content="Save"
+            <Button Content="{x:Static res:Strings.Common_Save}"
                     Width="100"
                     Height="34"
                     Margin="0,0,8,0"
                     IsDefault="True"
                     Click="Save_Click"/>
 
-            <Button Content="Cancel"
+            <Button Content="{x:Static res:Strings.Common_Cancel}"
                     Width="100"
                     Height="34"
                     IsCancel="True"

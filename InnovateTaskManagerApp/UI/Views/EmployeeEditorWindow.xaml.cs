@@ -1,5 +1,6 @@
-﻿using System.Windows;
+using System.Windows;
 using Client.UI.ViewModels;
+using Client.Resources;
 
 namespace Client.UI.Views;
 
@@ -19,7 +20,7 @@ public partial class EmployeeEditorWindow : Window
     {
         if (!_viewModel.Validate(out var message))
         {
-            MessageBox.Show(this, message, "Employee", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, message, Strings.MessageBox_Employee, MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
