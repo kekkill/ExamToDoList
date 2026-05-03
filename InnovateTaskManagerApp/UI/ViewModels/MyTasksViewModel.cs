@@ -1,6 +1,7 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using Client.Application.Interfaces;
 using Client.Application.Models;
+using Client.Resources;
 using Client.UI.Views;
 using Prism.Commands;
 using Prism.Mvvm;
@@ -13,7 +14,6 @@ public sealed class MyTasksViewModel : BindableBase
     private readonly IEmployeesClient _employeesClient;
     private readonly IMessageBoxService _messageBoxService;
     private readonly ISessionService _sessionService;
-
     private TaskListItemModel? _selectedTask;
     private string _searchText = string.Empty;
     private int _selectedSearchStatus;
@@ -32,22 +32,16 @@ public sealed class MyTasksViewModel : BindableBase
         _sessionService = sessionService;
 
         SearchCommand = new DelegateCommand(async () => await SearchAsync());
+        EditTaskCommand = new DelegateCommand<object>(async value => await EditTaskAsync(value as TaskListItemModel));
+        ShowInfoCommand = new DelegateCommand<object>(async value => await ShowInfoAsync(value as TaskListItemModel));
 
-        EditTaskCommand = new DelegateCommand<object>(async value =>
-            await EditTaskAsync(value as TaskListItemModel));
-
-        ShowInfoCommand = new DelegateCommand<object>(async value =>
-            await ShowInfoAsync(value as TaskListItemModel));
-
-        SearchStatusOptions.Add(new LookupItemModel { Id = 0, Name = "All statuses" });
-
+        SearchStatusOptions.Add(new LookupItemModel { Id = 0, Name = Strings.Common_AllStatuses });
         foreach (var status in TaskLists.Statuses)
         {
             SearchStatusOptions.Add(status);
         }
 
-        SearchPriorityOptions.Add(new LookupItemModel { Id = 0, Name = "All priorities" });
-
+        SearchPriorityOptions.Add(new LookupItemModel { Id = 0, Name = Strings.Common_AllPriorities });
         foreach (var priority in TaskLists.Priorities)
         {
             SearchPriorityOptions.Add(priority);
@@ -110,7 +104,9 @@ public sealed class MyTasksViewModel : BindableBase
 
         if (!_sessionService.EmployeeId.HasValue)
         {
-            _messageBoxService.ShowError("Current worker account is not linked to employee.", "My tasks");
+            _messageBoxService.ShowError(
+                Strings.Error_WorkerNotLinked,
+                Strings.MessageBox_MyTasks);
             return;
         }
 
@@ -137,7 +133,7 @@ public sealed class MyTasksViewModel : BindableBase
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "My tasks");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_MyTasks);
         }
         finally
         {
@@ -149,13 +145,17 @@ public sealed class MyTasksViewModel : BindableBase
     {
         if (task is null)
         {
-            _messageBoxService.ShowError("Select task first.", "My tasks");
+            _messageBoxService.ShowError(
+                Strings.Validation_SelectTaskFirst,
+                Strings.MessageBox_MyTasks);
             return;
         }
 
         if (!_sessionService.EmployeeId.HasValue)
         {
-            _messageBoxService.ShowError("Current worker account is not linked to employee.", "My tasks");
+            _messageBoxService.ShowError(
+                Strings.Error_WorkerNotLinked,
+                Strings.MessageBox_MyTasks);
             return;
         }
 
@@ -167,7 +167,9 @@ public sealed class MyTasksViewModel : BindableBase
 
             if (details.EmployeeId != _sessionService.EmployeeId.Value)
             {
-                _messageBoxService.ShowError("You can edit only your own tasks.", "My tasks");
+                _messageBoxService.ShowError(
+                    Strings.Error_EditOwnTasksOnly,
+                    Strings.MessageBox_MyTasks);
                 return;
             }
 
@@ -179,7 +181,8 @@ public sealed class MyTasksViewModel : BindableBase
             {
                 Id = details.EmployeeId,
                 Name = employee?.Name ?? details.EmployeeName,
-                AvatarUrl = employee?.AvatarUrl
+                AvatarUrl = employee?.AvatarUrl,
+                AvatarBytes = employee?.AvatarBytes
             };
 
             var editorViewModel = new TaskEditorViewModel(
@@ -195,13 +198,15 @@ public sealed class MyTasksViewModel : BindableBase
                     EmployeeId = details.EmployeeId
                 },
                 selectedEmployee,
-                "Edit my task",
+                Strings.TaskEditor_EditMyTaskTitle,
                 canChangeEmployee: false);
 
             var window = new TaskEditorWindow(editorViewModel)
             {
                 Owner = global::System.Windows.Application.Current.MainWindow
             };
+
+            LocalizationManager.ApplyToWindow(window);
 
             if (window.ShowDialog() != true)
             {
@@ -212,17 +217,18 @@ public sealed class MyTasksViewModel : BindableBase
             model.EmployeeId = _sessionService.EmployeeId.Value;
 
             IsBusy = true;
-
             await _tasksClient.UpdateAsync(details.Id, model);
-
             IsBusy = false;
+
             await SearchAsync();
 
-            _messageBoxService.ShowInfo("Task saved.", "My tasks");
+            _messageBoxService.ShowInfo(
+                Strings.Info_TaskSaved,
+                Strings.MessageBox_MyTasks);
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "My tasks");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_MyTasks);
         }
         finally
         {
@@ -239,7 +245,9 @@ public sealed class MyTasksViewModel : BindableBase
 
         if (!_sessionService.EmployeeId.HasValue)
         {
-            _messageBoxService.ShowError("Current worker account is not linked to employee.", "My tasks");
+            _messageBoxService.ShowError(
+                Strings.Error_WorkerNotLinked,
+                Strings.MessageBox_MyTasks);
             return;
         }
 
@@ -251,7 +259,9 @@ public sealed class MyTasksViewModel : BindableBase
 
             if (details.EmployeeId != _sessionService.EmployeeId.Value)
             {
-                _messageBoxService.ShowError("You can view only your own tasks.", "My tasks");
+                _messageBoxService.ShowError(
+                    Strings.Error_ViewOwnTasksOnly,
+                    Strings.MessageBox_MyTasks);
                 return;
             }
 
@@ -264,11 +274,12 @@ public sealed class MyTasksViewModel : BindableBase
                 Owner = global::System.Windows.Application.Current.MainWindow
             };
 
+            LocalizationManager.ApplyToWindow(window);
             window.ShowDialog();
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Task information");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_TaskInformation);
         }
         finally
         {

@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Client.Application.Interfaces;
 using Client.Application.Models;
+using Client.Resources;
 using Prism.Commands;
 using Prism.Mvvm;
 
@@ -10,7 +11,6 @@ public sealed class TaskEditorViewModel : BindableBase
 {
     private readonly IEmployeesClient _employeesClient;
     private readonly IMessageBoxService _messageBoxService;
-
     private string _title = string.Empty;
     private string _description = string.Empty;
     private DateTime? _dueDate = DateTime.Today;
@@ -34,13 +34,11 @@ public sealed class TaskEditorViewModel : BindableBase
 
         WindowTitle = windowTitle;
         CanChangeEmployee = canChangeEmployee;
-
         Title = task.Title;
         Description = task.Description ?? string.Empty;
         DueDate = task.DueDate ?? DateTime.Today;
         Status = task.Status == 0 ? 1 : task.Status;
         Priority = task.Priority == 0 ? 2 : task.Priority;
-
         SelectedEmployee = employee;
         EmployeeSearchText = employee?.Name ?? string.Empty;
 
@@ -116,16 +114,18 @@ public sealed class TaskEditorViewModel : BindableBase
             if (SetProperty(ref _selectedEmployee, value))
             {
                 RaisePropertyChanged(nameof(SelectedEmployeeName));
-                RaisePropertyChanged(nameof(SelectedEmployeeAvatarUrl));
+                RaisePropertyChanged(nameof(SelectedEmployeeAvatarSource));
             }
         }
     }
 
     public string SelectedEmployeeName =>
-        SelectedEmployee?.Name ?? "Employee is not selected";
+        SelectedEmployee?.Name ?? Strings.Common_EmployeeNotSelected;
 
-    public string? SelectedEmployeeAvatarUrl =>
-        SelectedEmployee?.AvatarUrl;
+    public object? SelectedEmployeeAvatarSource =>
+        SelectedEmployee?.AvatarBytes is { Length: > 0 } avatarBytes
+            ? avatarBytes
+            : SelectedEmployee?.AvatarUrl;
 
     public string EmployeeSearchText
     {
@@ -172,13 +172,12 @@ public sealed class TaskEditorViewModel : BindableBase
                 EmployeeResults.Add(employee);
             }
 
-            SelectedEmployeeResult =
-                EmployeeResults.FirstOrDefault(x => x.Id == SelectedEmployee?.Id)
+            SelectedEmployeeResult = EmployeeResults.FirstOrDefault(x => x.Id == SelectedEmployee?.Id)
                 ?? EmployeeResults.FirstOrDefault();
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Employees");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Employees);
         }
         finally
         {
@@ -195,7 +194,9 @@ public sealed class TaskEditorViewModel : BindableBase
 
         if (SelectedEmployeeResult is null)
         {
-            _messageBoxService.ShowError("Select employee first.", "Employees");
+            _messageBoxService.ShowError(
+                Strings.Validation_SelectEmployeeFirst,
+                Strings.MessageBox_Employees);
             return;
         }
 
@@ -203,7 +204,8 @@ public sealed class TaskEditorViewModel : BindableBase
         {
             Id = SelectedEmployeeResult.Id,
             Name = SelectedEmployeeResult.Name,
-            AvatarUrl = SelectedEmployeeResult.AvatarUrl
+            AvatarUrl = SelectedEmployeeResult.AvatarUrl,
+            AvatarBytes = SelectedEmployeeResult.AvatarBytes
         };
     }
 
@@ -211,25 +213,25 @@ public sealed class TaskEditorViewModel : BindableBase
     {
         if (string.IsNullOrWhiteSpace(Title))
         {
-            message = "Task title is required.";
+            message = Strings.Validation_TaskTitleRequired;
             return false;
         }
 
         if (SelectedEmployee is null)
         {
-            message = "Select employee for task.";
+            message = Strings.Validation_SelectEmployeeForTask;
             return false;
         }
 
         if (Status <= 0)
         {
-            message = "Select task status.";
+            message = Strings.Validation_SelectTaskStatus;
             return false;
         }
 
         if (Priority <= 0)
         {
-            message = "Select task priority.";
+            message = Strings.Validation_SelectTaskPriority;
             return false;
         }
 

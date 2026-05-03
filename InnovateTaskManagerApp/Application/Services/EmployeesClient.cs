@@ -1,8 +1,8 @@
-using Client.Application.Interfaces;
-using Client.Application.Models;
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using Client.Application.Interfaces;
+using Client.Application.Models;
 
 namespace Client.Application.Services;
 
@@ -54,7 +54,8 @@ public sealed class EmployeesClient : BaseApiClient, IEmployeesClient
             {
                 Id = x.Id,
                 Name = x.Name,
-                AvatarUrl = x.AvatarUrl
+                AvatarUrl = x.AvatarUrl,
+                AvatarBytes = x.AvatarBytes
             })
             .ToArray();
     }
@@ -94,8 +95,8 @@ public sealed class EmployeesClient : BaseApiClient, IEmployeesClient
     public async Task UploadAvatarAsync(int id, string filePath)
     {
         await using var fileStream = File.OpenRead(filePath);
-
         using var fileContent = new StreamContent(fileStream);
+
         fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse(GetImageContentType(filePath));
 
         using var content = new MultipartFormDataContent();

@@ -13,7 +13,6 @@ public sealed class TasksViewModel : BindableBase
     private readonly ITasksClient _tasksClient;
     private readonly IEmployeesClient _employeesClient;
     private readonly IMessageBoxService _messageBoxService;
-
     private TaskListItemModel? _selectedTask;
     private string _searchText = string.Empty;
     private EmployeeLookupModel? _selectedSearchEmployee;
@@ -146,6 +145,7 @@ public sealed class TasksViewModel : BindableBase
             });
 
             Tasks.Clear();
+
             foreach (var item in result.Items)
             {
                 Tasks.Add(item);
@@ -153,7 +153,7 @@ public sealed class TasksViewModel : BindableBase
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Tasks");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Tasks);
         }
         finally
         {
@@ -178,12 +178,14 @@ public sealed class TasksViewModel : BindableBase
                 EmployeeId = selectedEmployee?.Id ?? 0
             },
             selectedEmployee,
-            "Create task");
+            Strings.TaskEditor_CreateTitle);
 
         var window = new TaskEditorWindow(editorViewModel)
         {
             Owner = global::System.Windows.Application.Current.MainWindow
         };
+
+        LocalizationManager.ApplyToWindow(window);
 
         if (window.ShowDialog() != true)
         {
@@ -195,12 +197,16 @@ public sealed class TasksViewModel : BindableBase
             IsBusy = true;
             await _tasksClient.CreateAsync(editorViewModel.BuildModel());
             IsBusy = false;
+
             await SearchAsync();
-            _messageBoxService.ShowInfo("Task created.", "Tasks");
+
+            _messageBoxService.ShowInfo(
+                Strings.Info_TaskCreated,
+                Strings.MessageBox_Tasks);
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Tasks");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Tasks);
         }
         finally
         {
@@ -212,7 +218,9 @@ public sealed class TasksViewModel : BindableBase
     {
         if (task is null)
         {
-            _messageBoxService.ShowError("Select task first.", "Tasks");
+            _messageBoxService.ShowError(
+                Strings.Validation_SelectTaskFirst,
+                Strings.MessageBox_Tasks);
             return;
         }
 
@@ -222,13 +230,15 @@ public sealed class TasksViewModel : BindableBase
 
             var details = await _tasksClient.GetByIdAsync(task.Id);
             var employee = await TryGetEmployeeAsync(details.EmployeeId);
+
             IsBusy = false;
 
             var selectedEmployee = new EmployeeLookupModel
             {
                 Id = details.EmployeeId,
                 Name = employee?.Name ?? details.EmployeeName,
-                AvatarUrl = employee?.AvatarUrl
+                AvatarUrl = employee?.AvatarUrl,
+                AvatarBytes = employee?.AvatarBytes
             };
 
             var editorViewModel = new TaskEditorViewModel(
@@ -244,12 +254,14 @@ public sealed class TasksViewModel : BindableBase
                     EmployeeId = details.EmployeeId
                 },
                 selectedEmployee,
-                "Edit task");
+                Strings.TaskEditor_EditTitle);
 
             var window = new TaskEditorWindow(editorViewModel)
             {
                 Owner = global::System.Windows.Application.Current.MainWindow
             };
+
+            LocalizationManager.ApplyToWindow(window);
 
             if (window.ShowDialog() != true)
             {
@@ -259,12 +271,16 @@ public sealed class TasksViewModel : BindableBase
             IsBusy = true;
             await _tasksClient.UpdateAsync(details.Id, editorViewModel.BuildModel());
             IsBusy = false;
+
             await SearchAsync();
-            _messageBoxService.ShowInfo("Task saved.", "Tasks");
+
+            _messageBoxService.ShowInfo(
+                Strings.Info_TaskSaved,
+                Strings.MessageBox_Tasks);
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Tasks");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Tasks);
         }
         finally
         {
@@ -276,11 +292,15 @@ public sealed class TasksViewModel : BindableBase
     {
         if (task is null)
         {
-            _messageBoxService.ShowError("Select task first.", "Tasks");
+            _messageBoxService.ShowError(
+                Strings.Validation_SelectTaskFirst,
+                Strings.MessageBox_Tasks);
             return;
         }
 
-        if (!_messageBoxService.Confirm($"Delete task '{task.Title}'?", "Tasks"))
+        if (!_messageBoxService.Confirm(
+                string.Format(Strings.Confirm_DeleteTaskFormat, task.Title),
+                Strings.MessageBox_Tasks))
         {
             return;
         }
@@ -290,12 +310,16 @@ public sealed class TasksViewModel : BindableBase
             IsBusy = true;
             await _tasksClient.DeleteAsync(task.Id);
             IsBusy = false;
+
             await SearchAsync();
-            _messageBoxService.ShowInfo("Task deleted.", "Tasks");
+
+            _messageBoxService.ShowInfo(
+                Strings.Info_TaskDeleted,
+                Strings.MessageBox_Tasks);
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Tasks");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Tasks);
         }
         finally
         {
@@ -316,6 +340,7 @@ public sealed class TasksViewModel : BindableBase
 
             var details = await _tasksClient.GetByIdAsync(task.Id);
             var employee = await TryGetEmployeeAsync(details.EmployeeId);
+
             IsBusy = false;
 
             var window = new TaskInfoWindow(new TaskInfoViewModel(details, employee))
@@ -323,11 +348,12 @@ public sealed class TasksViewModel : BindableBase
                 Owner = global::System.Windows.Application.Current.MainWindow
             };
 
+            LocalizationManager.ApplyToWindow(window);
             window.ShowDialog();
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Task information");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_TaskInformation);
         }
         finally
         {

@@ -1,6 +1,7 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using Client.Application.Interfaces;
 using Client.Application.Models;
+using Client.Resources;
 using Client.UI.Views;
 using Prism.Commands;
 using Prism.Mvvm;
@@ -13,7 +14,6 @@ public sealed class EmployeesViewModel : BindableBase
     private readonly ITasksClient _tasksClient;
     private readonly IMessageBoxService _messageBoxService;
     private readonly IFileDialogService _fileDialogService;
-
     private EmployeeListItemModel? _selectedEmployee;
     private string _searchText = string.Empty;
     private bool _isBusy;
@@ -31,15 +31,9 @@ public sealed class EmployeesViewModel : BindableBase
 
         SearchCommand = new DelegateCommand(async () => await SearchAsync());
         NewCommand = new DelegateCommand(async () => await CreateEmployeeAsync());
-
-        EditEmployeeCommand = new DelegateCommand<object>(async value =>
-            await EditEmployeeAsync(value as EmployeeListItemModel));
-
-        DeleteEmployeeCommand = new DelegateCommand<object>(async value =>
-            await DeleteEmployeeAsync(value as EmployeeListItemModel));
-
-        CreateTaskForEmployeeCommand = new DelegateCommand<object>(async value =>
-            await CreateTaskForEmployeeAsync(value as EmployeeListItemModel));
+        EditEmployeeCommand = new DelegateCommand<object>(async value => await EditEmployeeAsync(value as EmployeeListItemModel));
+        DeleteEmployeeCommand = new DelegateCommand<object>(async value => await DeleteEmployeeAsync(value as EmployeeListItemModel));
+        CreateTaskForEmployeeCommand = new DelegateCommand<object>(async value => await CreateTaskForEmployeeAsync(value as EmployeeListItemModel));
     }
 
     public ObservableCollection<EmployeeListItemModel> Employees { get; } = new();
@@ -104,7 +98,7 @@ public sealed class EmployeesViewModel : BindableBase
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Employees");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Employees);
         }
         finally
         {
@@ -119,6 +113,8 @@ public sealed class EmployeesViewModel : BindableBase
         {
             Owner = global::System.Windows.Application.Current.MainWindow
         };
+
+        LocalizationManager.ApplyToWindow(window);
 
         if (window.ShowDialog() != true)
         {
@@ -139,11 +135,13 @@ public sealed class EmployeesViewModel : BindableBase
             IsBusy = false;
             await SearchAsync();
 
-            _messageBoxService.ShowInfo("Employee created successfully.", "Employees");
+            _messageBoxService.ShowInfo(
+                Strings.Info_EmployeeCreated,
+                Strings.MessageBox_Employees);
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Employees");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Employees);
         }
         finally
         {
@@ -155,16 +153,16 @@ public sealed class EmployeesViewModel : BindableBase
     {
         if (employee is null)
         {
-            _messageBoxService.ShowError("Select an employee first.", "Employees");
+            _messageBoxService.ShowError(
+                Strings.Validation_SelectEmployeeFirst,
+                Strings.MessageBox_Employees);
             return;
         }
 
         try
         {
             IsBusy = true;
-
             var details = await _employeesClient.GetByIdAsync(employee.Id);
-
             IsBusy = false;
 
             var editorViewModel = new EmployeeEditorViewModel(_fileDialogService, details);
@@ -172,6 +170,8 @@ public sealed class EmployeesViewModel : BindableBase
             {
                 Owner = global::System.Windows.Application.Current.MainWindow
             };
+
+            LocalizationManager.ApplyToWindow(window);
 
             if (window.ShowDialog() != true)
             {
@@ -190,11 +190,13 @@ public sealed class EmployeesViewModel : BindableBase
             IsBusy = false;
             await SearchAsync();
 
-            _messageBoxService.ShowInfo("Employee saved successfully.", "Employees");
+            _messageBoxService.ShowInfo(
+                Strings.Info_EmployeeSaved,
+                Strings.MessageBox_Employees);
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Employees");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Employees);
         }
         finally
         {
@@ -206,11 +208,15 @@ public sealed class EmployeesViewModel : BindableBase
     {
         if (employee is null)
         {
-            _messageBoxService.ShowError("Select an employee first.", "Employees");
+            _messageBoxService.ShowError(
+                Strings.Validation_SelectEmployeeFirst,
+                Strings.MessageBox_Employees);
             return;
         }
 
-        if (!_messageBoxService.Confirm($"Delete employee '{employee.Name}'?", "Employees"))
+        if (!_messageBoxService.Confirm(
+                string.Format(Strings.Confirm_DeleteEmployeeFormat, employee.Name),
+                Strings.MessageBox_Employees))
         {
             return;
         }
@@ -218,17 +224,18 @@ public sealed class EmployeesViewModel : BindableBase
         try
         {
             IsBusy = true;
-
             await _employeesClient.DeleteAsync(employee.Id);
-
             IsBusy = false;
+
             await SearchAsync();
 
-            _messageBoxService.ShowInfo("Employee deleted successfully.", "Employees");
+            _messageBoxService.ShowInfo(
+                Strings.Info_EmployeeDeleted,
+                Strings.MessageBox_Employees);
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Employees");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Employees);
         }
         finally
         {
@@ -240,7 +247,9 @@ public sealed class EmployeesViewModel : BindableBase
     {
         if (employee is null)
         {
-            _messageBoxService.ShowError("Select an employee first.", "Employees");
+            _messageBoxService.ShowError(
+                Strings.Validation_SelectEmployeeFirst,
+                Strings.MessageBox_Employees);
             return;
         }
 
@@ -248,7 +257,8 @@ public sealed class EmployeesViewModel : BindableBase
         {
             Id = employee.Id,
             Name = employee.Name,
-            AvatarUrl = employee.AvatarUrl
+            AvatarUrl = employee.AvatarUrl,
+            AvatarBytes = employee.AvatarBytes
         };
 
         var editorViewModel = new TaskEditorViewModel(
@@ -262,13 +272,15 @@ public sealed class EmployeesViewModel : BindableBase
                 EmployeeId = employee.Id
             },
             selectedEmployee,
-            $"Create task for {employee.Name}",
+            string.Format(Strings.TaskEditor_CreateForEmployeeTitleFormat, employee.Name),
             canChangeEmployee: false);
 
         var window = new TaskEditorWindow(editorViewModel)
         {
             Owner = global::System.Windows.Application.Current.MainWindow
         };
+
+        LocalizationManager.ApplyToWindow(window);
 
         if (window.ShowDialog() != true)
         {
@@ -278,14 +290,15 @@ public sealed class EmployeesViewModel : BindableBase
         try
         {
             IsBusy = true;
-
             await _tasksClient.CreateAsync(editorViewModel.BuildModel());
 
-            _messageBoxService.ShowInfo("Task created.", "Tasks");
+            _messageBoxService.ShowInfo(
+                Strings.Info_TaskCreated,
+                Strings.MessageBox_Tasks);
         }
         catch (Exception ex)
         {
-            _messageBoxService.ShowError(ex.Message, "Tasks");
+            _messageBoxService.ShowError(ex.Message, Strings.MessageBox_Tasks);
         }
         finally
         {

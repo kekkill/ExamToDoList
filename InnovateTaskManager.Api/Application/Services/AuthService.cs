@@ -13,20 +13,17 @@ public sealed class AuthService : IAuthService
     private readonly IEmployeeRepository _employeeRepository;
     private readonly IPasswordService _passwordService;
     private readonly IJwtTokenService _jwtTokenService;
-    private readonly ILogger<AuthService> _logger;
 
     public AuthService(
         IUserRepository userRepository,
         IEmployeeRepository employeeRepository,
         IPasswordService passwordService,
-        IJwtTokenService jwtTokenService,
-        ILogger<AuthService> logger)
+        IJwtTokenService jwtTokenService)
     {
         _userRepository = userRepository;
         _employeeRepository = employeeRepository;
         _passwordService = passwordService;
         _jwtTokenService = jwtTokenService;
-        _logger = logger;
     }
 
     public async Task<RegisterResponseDto> RegisterAsync(RegisterRequestDto request)
@@ -34,7 +31,6 @@ public sealed class AuthService : IAuthService
         var email = NormalizeEmail(request.Email);
         var password = request.Password ?? string.Empty;
         var confirmPassword = request.ConfirmPassword ?? string.Empty;
-
         var errors = new List<string>();
 
         if (string.IsNullOrWhiteSpace(email))
@@ -86,7 +82,6 @@ public sealed class AuthService : IAuthService
         }
 
         var existingUser = await _userRepository.GetByEmailAsync(email);
-
         if (existingUser is not null)
         {
             throw new ValidationException(
@@ -95,7 +90,6 @@ public sealed class AuthService : IAuthService
         }
 
         var now = DateTime.UtcNow;
-
         var employee = new Employee
         {
             Name = request.Name.Trim(),
@@ -120,11 +114,6 @@ public sealed class AuthService : IAuthService
         await _userRepository.AddAsync(user);
         await _userRepository.SaveChangesAsync();
 
-        _logger.LogInformation(
-            "Worker account {Email} was registered and linked to employee {EmployeeId}",
-            user.Email,
-            employee.Id);
-
         return new RegisterResponseDto
         {
             Id = user.Id,
@@ -147,16 +136,12 @@ public sealed class AuthService : IAuthService
         }
 
         var user = await _userRepository.GetByEmailAsync(normalizedEmail);
-
         if (user is null || !user.IsActive || !_passwordService.VerifyPassword(password, user.PasswordHash))
         {
-            _logger.LogWarning("Failed login attempt for email {Email}", normalizedEmail);
             throw new UnauthorizedAccessException("Invalid email or password.");
         }
 
         var token = _jwtTokenService.CreateToken(user);
-
-        _logger.LogInformation("User {Email} logged in successfully", normalizedEmail);
 
         return new LoginResponseDto
         {

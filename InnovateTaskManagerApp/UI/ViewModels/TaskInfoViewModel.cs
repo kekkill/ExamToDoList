@@ -1,4 +1,6 @@
+using System.Globalization;
 using Client.Application.Models;
+using Client.Resources;
 
 namespace Client.UI.ViewModels;
 
@@ -7,14 +9,29 @@ public sealed class TaskInfoViewModel
     public TaskInfoViewModel(TaskDetailsModel task, EmployeeDetailsModel? employee)
     {
         Title = task.Title;
-        Description = string.IsNullOrWhiteSpace(task.Description) ? "No description" : task.Description;
-        DueDateText = task.DueDate.HasValue ? task.DueDate.Value.ToString("d") : "No due date";
-        CreatedText = task.CreatedAtUtc == default ? "-" : task.CreatedAtUtc.ToLocalTime().ToString("g");
-        UpdatedText = task.UpdatedAtUtc == default ? "-" : task.UpdatedAtUtc.ToLocalTime().ToString("g");
+
+        Description = string.IsNullOrWhiteSpace(task.Description)
+            ? Strings.Common_NoDescription
+            : task.Description;
+
+        DueDateText = task.DueDate.HasValue
+            ? task.DueDate.Value.ToString("d", CultureInfo.CurrentCulture)
+            : Strings.Common_NoDueDate;
+
+        CreatedText = task.CreatedAtUtc == default
+            ? "-"
+            : task.CreatedAtUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture);
+
+        UpdatedText = task.UpdatedAtUtc == default
+            ? "-"
+            : task.UpdatedAtUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture);
+
         StatusName = TaskLists.GetStatusName(task.Status);
         PriorityName = TaskLists.GetPriorityName(task.Priority);
         EmployeeName = employee?.Name ?? task.EmployeeName;
-        EmployeeAvatarUrl = employee?.AvatarUrl;
+        EmployeeAvatarSource = employee?.AvatarBytes is { Length: > 0 } avatarBytes
+            ? avatarBytes
+            : employee?.AvatarUrl;
     }
 
     public string Title { get; }
@@ -33,5 +50,5 @@ public sealed class TaskInfoViewModel
 
     public string EmployeeName { get; }
 
-    public string? EmployeeAvatarUrl { get; }
+    public object? EmployeeAvatarSource { get; }
 }

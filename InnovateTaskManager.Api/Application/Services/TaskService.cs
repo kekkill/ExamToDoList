@@ -10,16 +10,13 @@ public sealed class TaskService : ITaskService
 {
     private readonly ITaskRepository _taskRepository;
     private readonly IEmployeeRepository _employeeRepository;
-    private readonly ILogger<TaskService> _logger;
 
     public TaskService(
         ITaskRepository taskRepository,
-        IEmployeeRepository employeeRepository,
-        ILogger<TaskService> logger)
+        IEmployeeRepository employeeRepository)
     {
         _taskRepository = taskRepository;
         _employeeRepository = employeeRepository;
-        _logger = logger;
     }
 
     public async Task<PagedResultDto<TaskListItemDto>> SearchAsync(TaskSearchDto request)
@@ -40,7 +37,6 @@ public sealed class TaskService : ITaskService
     public async Task<TaskDetailsDto> GetByIdAsync(int id)
     {
         var task = await _taskRepository.GetByIdAsync(id);
-
         if (task is null)
         {
             throw new NotFoundException("Task was not found.");
@@ -54,14 +50,12 @@ public sealed class TaskService : ITaskService
         ValidateTask(request.Title, request.DueDate);
 
         var employee = await _employeeRepository.GetByIdAsync(request.EmployeeId);
-
         if (employee is null)
         {
             throw new NotFoundException("Employee for task was not found.");
         }
 
         var now = DateTime.UtcNow;
-
         var task = new EmployeeTask
         {
             Title = request.Title.Trim(),
@@ -76,12 +70,6 @@ public sealed class TaskService : ITaskService
 
         await _taskRepository.AddAsync(task);
         await _taskRepository.SaveChangesAsync();
-
-        _logger.LogInformation(
-            "Task {TaskTitle} with id {TaskId} was created for employee {EmployeeId}",
-            task.Title,
-            task.Id,
-            task.EmployeeId);
 
         return new TaskDetailsDto
         {
@@ -103,14 +91,12 @@ public sealed class TaskService : ITaskService
         ValidateTask(request.Title, request.DueDate);
 
         var task = await _taskRepository.GetTrackedByIdAsync(id);
-
         if (task is null)
         {
             throw new NotFoundException("Task was not found.");
         }
 
         var employee = await _employeeRepository.GetByIdAsync(request.EmployeeId);
-
         if (employee is null)
         {
             throw new NotFoundException("Employee for task was not found.");
@@ -126,8 +112,6 @@ public sealed class TaskService : ITaskService
 
         await _taskRepository.SaveChangesAsync();
 
-        _logger.LogInformation("Task with id {TaskId} was updated", task.Id);
-
         var updatedTask = await _taskRepository.GetByIdAsync(id)
             ?? throw new NotFoundException("Task was not found.");
 
@@ -137,7 +121,6 @@ public sealed class TaskService : ITaskService
     public async Task DeleteAsync(int id)
     {
         var task = await _taskRepository.GetTrackedByIdAsync(id);
-
         if (task is null)
         {
             throw new NotFoundException("Task was not found.");
@@ -145,8 +128,6 @@ public sealed class TaskService : ITaskService
 
         _taskRepository.Remove(task);
         await _taskRepository.SaveChangesAsync();
-
-        _logger.LogInformation("Task with id {TaskId} was deleted", id);
     }
 
     private static void NormalizeSearch(TaskSearchDto request)

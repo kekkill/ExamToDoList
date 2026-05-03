@@ -1,6 +1,7 @@
-﻿using System.IO;
+using System.IO;
 using Client.Application.Interfaces;
 using Client.Application.Models;
+using Client.Resources;
 using Prism.Commands;
 using Prism.Mvvm;
 
@@ -10,7 +11,6 @@ public sealed class EmployeeEditorViewModel : BindableBase
 {
     private readonly IFileDialogService _fileDialogService;
     private readonly byte[]? _currentAvatarBytes;
-
     private string _name = string.Empty;
     private string _ageText = string.Empty;
     private string _speciality = string.Empty;
@@ -24,7 +24,9 @@ public sealed class EmployeeEditorViewModel : BindableBase
         _fileDialogService = fileDialogService;
 
         EmployeeId = employee?.Id;
-        WindowTitle = employee is null ? "Create employee" : "Edit employee";
+        WindowTitle = employee is null
+            ? Strings.EmployeeEditor_CreateTitle
+            : Strings.EmployeeEditor_EditTitle;
 
         if (employee is not null)
         {
@@ -91,38 +93,38 @@ public sealed class EmployeeEditorViewModel : BindableBase
 
     public string SelectedAvatarFileName =>
         string.IsNullOrWhiteSpace(SelectedAvatarPath)
-            ? "No file selected"
+            ? Strings.Common_NoFileSelected
             : Path.GetFileName(SelectedAvatarPath);
 
     public bool Validate(out string message)
     {
         if (string.IsNullOrWhiteSpace(Name))
         {
-            message = "Employee name is required.";
+            message = Strings.Validation_EmployeeNameRequired;
             return false;
         }
 
         if (!int.TryParse(AgeText, out var age))
         {
-            message = "Employee age must be a number.";
+            message = Strings.Validation_EmployeeAgeMustBeNumber;
             return false;
         }
 
         if (age <= 0 || age > 120)
         {
-            message = "Employee age must be between 1 and 120.";
+            message = Strings.Validation_EmployeeAgeRange;
             return false;
         }
 
         if (string.IsNullOrWhiteSpace(Speciality))
         {
-            message = "Employee speciality is required.";
+            message = Strings.Validation_EmployeeSpecialityRequired;
             return false;
         }
 
         if (!EmploymentDate.HasValue)
         {
-            message = "Employment date is required.";
+            message = Strings.Validation_EmploymentDateRequired;
             return false;
         }
 

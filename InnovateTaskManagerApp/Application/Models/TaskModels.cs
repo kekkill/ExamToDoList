@@ -1,29 +1,45 @@
+using Client.Resources;
+
 namespace Client.Application.Models;
 
 public static class TaskLists
 {
-    public static IReadOnlyCollection<LookupItemModel> Statuses { get; } = new[]
-    {
-        new LookupItemModel { Id = 1, Name = "Pending" },
-        new LookupItemModel { Id = 2, Name = "In progress" },
-        new LookupItemModel { Id = 3, Name = "Completed" }
-    };
+    public static IReadOnlyCollection<LookupItemModel> Statuses =>
+        new[]
+        {
+            new LookupItemModel { Id = 1, Name = Strings.TaskStatus_Pending },
+            new LookupItemModel { Id = 2, Name = Strings.TaskStatus_InProgress },
+            new LookupItemModel { Id = 3, Name = Strings.TaskStatus_Completed }
+        };
 
-    public static IReadOnlyCollection<LookupItemModel> Priorities { get; } = new[]
-    {
-        new LookupItemModel { Id = 1, Name = "Low" },
-        new LookupItemModel { Id = 2, Name = "Medium" },
-        new LookupItemModel { Id = 3, Name = "High" }
-    };
+    public static IReadOnlyCollection<LookupItemModel> Priorities =>
+        new[]
+        {
+            new LookupItemModel { Id = 1, Name = Strings.TaskPriority_Low },
+            new LookupItemModel { Id = 2, Name = Strings.TaskPriority_Medium },
+            new LookupItemModel { Id = 3, Name = Strings.TaskPriority_High }
+        };
 
     public static string GetStatusName(int status)
     {
-        return Statuses.FirstOrDefault(x => x.Id == status)?.Name ?? status.ToString();
+        return status switch
+        {
+            1 => Strings.TaskStatus_Pending,
+            2 => Strings.TaskStatus_InProgress,
+            3 => Strings.TaskStatus_Completed,
+            _ => status.ToString()
+        };
     }
 
     public static string GetPriorityName(int priority)
     {
-        return Priorities.FirstOrDefault(x => x.Id == priority)?.Name ?? priority.ToString();
+        return priority switch
+        {
+            1 => Strings.TaskPriority_Low,
+            2 => Strings.TaskPriority_Medium,
+            3 => Strings.TaskPriority_High,
+            _ => priority.ToString()
+        };
     }
 }
 

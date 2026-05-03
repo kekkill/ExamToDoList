@@ -10,16 +10,11 @@ namespace Api.Application.Services;
 public sealed class EmployeeService : IEmployeeService
 {
     private const int MaxAvatarSizeInBytes = 2 * 1024 * 1024;
-
     private readonly IEmployeeRepository _employeeRepository;
-    private readonly ILogger<EmployeeService> _logger;
 
-    public EmployeeService(
-        IEmployeeRepository employeeRepository,
-        ILogger<EmployeeService> logger)
+    public EmployeeService(IEmployeeRepository employeeRepository)
     {
         _employeeRepository = employeeRepository;
-        _logger = logger;
     }
 
     public async Task<PagedResultDto<EmployeeListItemDto>> SearchAsync(EmployeeSearchDto request)
@@ -40,7 +35,6 @@ public sealed class EmployeeService : IEmployeeService
     public async Task<EmployeeDetailsDto> GetByIdAsync(int id)
     {
         var employee = await _employeeRepository.GetByIdWithTasksAsync(id);
-
         if (employee is null)
         {
             throw new NotFoundException("Employee was not found.");
@@ -54,7 +48,6 @@ public sealed class EmployeeService : IEmployeeService
         ValidateEmployee(request.Name, request.Age, request.Speciality, request.EmploymentDate);
 
         var now = DateTime.UtcNow;
-
         var employee = new Employee
         {
             Name = request.Name.Trim(),
@@ -68,11 +61,6 @@ public sealed class EmployeeService : IEmployeeService
         await _employeeRepository.AddAsync(employee);
         await _employeeRepository.SaveChangesAsync();
 
-        _logger.LogInformation(
-            "Employee {EmployeeName} with id {EmployeeId} was created",
-            employee.Name,
-            employee.Id);
-
         return MapDetails(employee);
     }
 
@@ -81,7 +69,6 @@ public sealed class EmployeeService : IEmployeeService
         ValidateEmployee(request.Name, request.Age, request.Speciality, request.EmploymentDate);
 
         var employee = await _employeeRepository.GetTrackedByIdAsync(id);
-
         if (employee is null)
         {
             throw new NotFoundException("Employee was not found.");
@@ -95,8 +82,6 @@ public sealed class EmployeeService : IEmployeeService
 
         await _employeeRepository.SaveChangesAsync();
 
-        _logger.LogInformation("Employee with id {EmployeeId} was updated", employee.Id);
-
         var updatedEmployee = await _employeeRepository.GetByIdWithTasksAsync(id)
             ?? throw new NotFoundException("Employee was not found.");
 
@@ -106,7 +91,6 @@ public sealed class EmployeeService : IEmployeeService
     public async Task DeleteAsync(int id)
     {
         var employee = await _employeeRepository.GetTrackedByIdAsync(id);
-
         if (employee is null)
         {
             throw new NotFoundException("Employee was not found.");
@@ -114,8 +98,6 @@ public sealed class EmployeeService : IEmployeeService
 
         _employeeRepository.Remove(employee);
         await _employeeRepository.SaveChangesAsync();
-
-        _logger.LogInformation("Employee with id {EmployeeId} was deleted", id);
     }
 
     public async Task UploadAvatarAsync(int id, byte[] content, string fileName, string contentType)
@@ -130,14 +112,12 @@ public sealed class EmployeeService : IEmployeeService
             throw new ValidationException("Avatar size must be less than or equal to 2 MB.");
         }
 
-        if (string.IsNullOrWhiteSpace(contentType) ||
-            !contentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+        if (string.IsNullOrWhiteSpace(contentType) || !contentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
         {
             throw new ValidationException("Only image files are allowed.");
         }
 
         var employee = await _employeeRepository.GetTrackedByIdAsync(id);
-
         if (employee is null)
         {
             throw new NotFoundException("Employee was not found.");
@@ -149,14 +129,11 @@ public sealed class EmployeeService : IEmployeeService
         employee.UpdatedAtUtc = DateTime.UtcNow;
 
         await _employeeRepository.SaveChangesAsync();
-
-        _logger.LogInformation("Avatar for employee with id {EmployeeId} was uploaded", id);
     }
 
     public async Task<(byte[] Content, string ContentType)> GetAvatarAsync(int id)
     {
         var employee = await _employeeRepository.GetByIdAsync(id);
-
         if (employee is null)
         {
             throw new NotFoundException("Employee was not found.");

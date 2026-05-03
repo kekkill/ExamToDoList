@@ -1,4 +1,5 @@
-﻿using Client.Application.Interfaces;
+using Client.Application.Interfaces;
+using Client.Resources;
 using Microsoft.Win32;
 
 namespace Client.Application.Services;
@@ -9,8 +10,8 @@ public sealed class FileDialogService : IFileDialogService
     {
         var dialog = new OpenFileDialog
         {
-            Title = "Select employee avatar",
-            Filter = "Image files|*.png;*.jpg;*.jpeg;*.bmp;*.gif",
+            Title = Strings.FileDialog_SelectEmployeeAvatar,
+            Filter = Strings.FileDialog_ImageFilesFilter,
             CheckFileExists = true,
             Multiselect = false
         };

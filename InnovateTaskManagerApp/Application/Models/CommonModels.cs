@@ -32,6 +32,8 @@ public sealed class EmployeeLookupModel
 
     public string? AvatarUrl { get; set; }
 
+    public byte[]? AvatarBytes { get; set; }
+
     public override string ToString() => Name;
 }
 
