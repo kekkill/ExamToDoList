@@ -1,4 +1,5 @@
-﻿using Api.Application.Interfaces;
+using Api.Application.Interfaces;
+using Api.Domain.Exceptions;
 using Api.Dtos.Common;
 using Api.Dtos.Employees;
 using Microsoft.AspNetCore.Authorization;
@@ -78,7 +79,7 @@ public sealed class EmployeesController : ControllerBase
     [HttpPost("{id:int}/avatar")]
     public async Task<IActionResult> UploadAvatar(int id, IFormFile file)
     {
-        if (file is null)
+        if (file is null || file.Length == 0)
         {
             return BadRequest("Avatar file is required.");
         }
@@ -89,8 +90,8 @@ public sealed class EmployeesController : ControllerBase
         await _employeeService.UploadAvatarAsync(
             id,
             memoryStream.ToArray(),
-            file.FileName,
-            file.ContentType);
+            Path.GetFileName(file.FileName),
+            ResolveImageContentType(file.FileName, file.ContentType));
 
         return NoContent();
     }
@@ -98,7 +99,30 @@ public sealed class EmployeesController : ControllerBase
     [HttpGet("{id:int}/avatar")]
     public async Task<IActionResult> GetAvatar(int id)
     {
-        var (content, contentType) = await _employeeService.GetAvatarAsync(id);
-        return File(content, contentType);
+        try
+        {
+            var (content, contentType) = await _employeeService.GetAvatarAsync(id);
+            return File(content, contentType);
+        }
+        catch (NotFoundException exception) when (exception.Message.Contains("Avatar", StringComparison.OrdinalIgnoreCase))
+        {
+            return NoContent();
+        }
+    }
+
+    private static string ResolveImageContentType(string fileName, string? browserContentType)
+    {
+        var extension = Path.GetExtension(fileName).ToLowerInvariant();
+        return extension switch
+        {
+            ".png" => "image/png",
+            ".jpg" => "image/jpeg",
+            ".jpeg" => "image/jpeg",
+            ".bmp" => "image/bmp",
+            ".gif" => "image/gif",
+            ".webp" => "image/webp",
+            _ when !string.IsNullOrWhiteSpace(browserContentType) => browserContentType,
+            _ => "application/octet-stream"
+        };
     }
 }

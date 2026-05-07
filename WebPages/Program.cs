@@ -1,4 +1,4 @@
-using InnovateTaskManager.WebPages.Middleware;
+﻿using InnovateTaskManager.WebPages.Middleware;
 using InnovateTaskManager.WebPages.Options;
 using InnovateTaskManager.WebPages.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -10,22 +10,43 @@ builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.AddDebug();
 
-builder.Services.Configure<ServiceUrlOptions>(builder.Configuration.GetSection(ServiceUrlOptions.SectionName));
-var serviceUrls = builder.Configuration.GetSection(ServiceUrlOptions.SectionName).Get<ServiceUrlOptions>() ?? new ServiceUrlOptions();
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = 10 * 1024 * 1024;
+});
+
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 10 * 1024 * 1024;
+    options.ValueLengthLimit = 10 * 1024 * 1024;
+});
+
+builder.Services.Configure<ServiceUrlOptions>(
+    builder.Configuration.GetSection(ServiceUrlOptions.SectionName));
+
+var serviceUrls = builder.Configuration
+    .GetSection(ServiceUrlOptions.SectionName)
+    .Get<ServiceUrlOptions>() ?? new ServiceUrlOptions();
+
 if (string.IsNullOrWhiteSpace(serviceUrls.Api))
 {
     throw new InvalidOperationException("ServiceUrls:Api is not configured.");
 }
 
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<IAvatarValidator, AvatarValidator>();
+builder.Services.AddScoped<ISessionService, WebSessionService>();
 
 builder.Services.AddHttpClient<IAuthClient, AuthClient>(client =>
 {
     client.BaseAddress = new Uri(serviceUrls.Api);
 });
 
-builder.Services.AddHttpClient<IApiClient, ApiClient>(client =>
+builder.Services.AddHttpClient<IEmployeesClient, EmployeesClient>(client =>
+{
+    client.BaseAddress = new Uri(serviceUrls.Api);
+});
+
+builder.Services.AddHttpClient<ITasksClient, TasksClient>(client =>
 {
     client.BaseAddress = new Uri(serviceUrls.Api);
 });
@@ -35,7 +56,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         options.LoginPath = "/Auth/Login";
         options.LogoutPath = "/Auth/Logout";
-        options.AccessDeniedPath = "/Home/Error";
+        options.AccessDeniedPath = "/Home/AccessDenied";
         options.Cookie.Name = "InnovateTaskManager.Web";
         options.Cookie.HttpOnly = true;
         options.Cookie.SameSite = SameSiteMode.Lax;
@@ -43,12 +64,6 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 builder.Services.AddAuthorization();
-
-builder.Services.Configure<FormOptions>(options =>
-{
-    options.MultipartBodyLengthLimit = 2 * 1024 * 1024;
-});
-
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -60,16 +75,16 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-app.UseRouting();
 
-app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseMiddleware<WebExceptionHandlingMiddleware>();
+app.UseMiddleware<RequestLoggingMiddleware>();
 
+app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Employees}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

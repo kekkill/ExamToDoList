@@ -1,19 +1,34 @@
 @model InnovateTaskManager.WebPages.Models.EmployeeEditModel
-<form method="post" enctype="multipart/form-data" class="form-grid">
-    <input asp-for="Id" type="hidden" />
-    <div asp-validation-summary="ModelOnly" class="validation"></div>
-    <label>Name <input asp-for="Name" /></label>
+
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+
+<label>
+    Name
+    <input asp-for="Name" />
     <span asp-validation-for="Name" class="validation"></span>
-    <label>Age <input asp-for="Age" /></label>
+</label>
+
+<label>
+    Age
+    <input asp-for="Age" type="number" />
     <span asp-validation-for="Age" class="validation"></span>
-    <label>Speciality <input asp-for="Speciality" /></label>
+</label>
+
+<label>
+    Speciality
+    <input asp-for="Speciality" />
     <span asp-validation-for="Speciality" class="validation"></span>
-    <label>Employment date <input asp-for="EmploymentDate" type="date" /></label>
+</label>
+
+<label>
+    Employment date
+    <input asp-for="EmploymentDate" type="date" />
     <span asp-validation-for="EmploymentDate" class="validation"></span>
-    <label>Avatar <input asp-for="Avatar" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+</label>
+
+<label>
+    Avatar
+    <input asp-for="Avatar" type="file" accept="image/png,image/jpeg,image/bmp,image/gif,image/webp" />
     <span asp-validation-for="Avatar" class="validation"></span>
-    <div class="form-actions">
-        <button class="button" type="submit">Save</button>
-        <a class="button secondary" asp-action="Index">Cancel</a>
-    </div>
-</form>
+    <span class="muted small">Allowed: png, jpg, jpeg, bmp, gif, webp. Maximum size: 2 MB.</span>
+</label>

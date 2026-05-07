@@ -2,62 +2,64 @@
 @{
     ViewData["Title"] = "Tasks";
 }
-<section class="page-header">
-    <div>
-        <p class="eyebrow">Work</p>
-        <h1>Tasks</h1>
-    </div>
-    <a class="button" asp-action="Create">New task</a>
-</section>
 
-<form method="get" class="filter-panel">
-    <input asp-for="Filter.Search" name="Search" placeholder="Title or description" />
-    <select asp-for="Filter.EmployeeId" name="EmployeeId">
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Admin workspace</p>
+        <h1>Tasks</h1>
+        <p class="muted">Search and manage all employee tasks.</p>
+    </div>
+    <a class="button" asp-controller="Tasks" asp-action="Create">Create task</a>
+</header>
+
+<form class="filter-panel" method="get" asp-controller="Tasks" asp-action="Index">
+    <input name="search" value="@Model.Filter.Search" placeholder="Search title or description" />
+    <select name="employeeId">
         <option value="">All employees</option>
         @foreach (var employee in Model.Employees)
         {
-            <option value="@employee.Id">@employee.Name</option>
+            if (Model.Filter.EmployeeId == employee.Id)
+            {
+                <option value="@employee.Id" selected>@employee.Name</option>
+            }
+            else
+            {
+                <option value="@employee.Id">@employee.Name</option>
+            }
         }
     </select>
-    <select asp-for="Filter.Status" name="Status">
+    <select name="status">
         <option value="">All statuses</option>
-        @foreach (var item in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Statuses)
+        @foreach (var status in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Statuses)
         {
-            <option value="@item.Key">@item.Value</option>
+            if (Model.Filter.Status == status.Key)
+            {
+                <option value="@status.Key" selected>@status.Value</option>
+            }
+            else
+            {
+                <option value="@status.Key">@status.Value</option>
+            }
         }
     </select>
-    <select asp-for="Filter.Priority" name="Priority">
+    <select name="priority">
         <option value="">All priorities</option>
-        @foreach (var item in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Priorities)
+        @foreach (var priority in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Priorities)
         {
-            <option value="@item.Key">@item.Value</option>
+            if (Model.Filter.Priority == priority.Key)
+            {
+                <option value="@priority.Key" selected>@priority.Value</option>
+            }
+            else
+            {
+                <option value="@priority.Key">@priority.Value</option>
+            }
         }
     </select>
-    <input asp-for="Filter.DueDateFrom" name="DueDateFrom" type="date" />
-    <input asp-for="Filter.DueDateTo" name="DueDateTo" type="date" />
-    <button class="button secondary" type="submit">Search</button>
+    <input name="dueDateFrom" value="@Model.Filter.DueDateFrom?.ToString("yyyy-MM-dd")" type="date" />
+    <input name="dueDateTo" value="@Model.Filter.DueDateTo?.ToString("yyyy-MM-dd")" type="date" />
+    <button class="button" type="submit">Search</button>
+    <a class="button secondary" asp-controller="Tasks" asp-action="Index">Reset</a>
 </form>
 
-<div class="table-card">
-    <table>
-        <thead>
-            <tr><th>Title</th><th>Employee</th><th>Status</th><th>Priority</th><th>Due</th><th></th></tr>
-        </thead>
-        <tbody>
-        @foreach (var task in Model.Tasks.Items)
-        {
-            <tr>
-                <td>@task.Title</td>
-                <td>@task.EmployeeName</td>
-                <td><span class="tag">@(InnovateTaskManager.WebPages.Helpers.TaskMetadata.StatusName(task.Status))</span></td>
-                <td>@(InnovateTaskManager.WebPages.Helpers.TaskMetadata.PriorityName(task.Priority))</td>
-                <td>@(task.DueDate?.ToString("yyyy-MM-dd") ?? "—")</td>
-                <td class="table-actions">
-                    <a asp-action="Details" asp-route-id="@task.Id">Details</a>
-                    <a asp-action="Edit" asp-route-id="@task.Id">Edit</a>
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
-</div>
+<partial name="_TasksTable" model="Model" />

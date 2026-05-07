@@ -1,4 +1,4 @@
-using InnovateTaskManager.WebPages.Exceptions;
+﻿using InnovateTaskManager.WebPages.Exceptions;
 
 namespace InnovateTaskManager.WebPages.Middleware;
 
@@ -7,7 +7,9 @@ public sealed class WebExceptionHandlingMiddleware
     private readonly RequestDelegate _next;
     private readonly ILogger<WebExceptionHandlingMiddleware> _logger;
 
-    public WebExceptionHandlingMiddleware(RequestDelegate next, ILogger<WebExceptionHandlingMiddleware> logger)
+    public WebExceptionHandlingMiddleware(
+        RequestDelegate next,
+        ILogger<WebExceptionHandlingMiddleware> logger)
     {
         _next = next;
         _logger = logger;
@@ -19,15 +21,46 @@ public sealed class WebExceptionHandlingMiddleware
         {
             await _next(context);
         }
-        catch (WebClientException ex)
+        catch (WebClientException exception)
         {
-            _logger.LogWarning(ex, "Handled web client error for {Method} {Path}", context.Request.Method, context.Request.Path);
-            context.Items["FriendlyError"] = ex.Message;
-            context.Response.Redirect($"/Home/Error?message={Uri.EscapeDataString(ex.Message)}");
+            _logger.LogWarning(
+                exception,
+                "Web client error for {Method} {Path}",
+                context.Request.Method,
+                context.Request.Path);
+
+            if (context.Response.HasStarted)
+            {
+                throw;
+            }
+
+            if (exception.StatusCode == StatusCodes.Status401Unauthorized)
+            {
+                context.Response.Redirect("/Auth/Login");
+                return;
+            }
+
+            if (exception.StatusCode == StatusCodes.Status403Forbidden)
+            {
+                context.Response.Redirect("/Home/AccessDenied");
+                return;
+            }
+
+            context.Response.Redirect($"/Home/Error?message={Uri.EscapeDataString(exception.Message)}");
         }
-        catch (Exception ex)
+        catch (Exception exception)
         {
-            _logger.LogError(ex, "Unhandled web error for {Method} {Path}", context.Request.Method, context.Request.Path);
+            _logger.LogError(
+                exception,
+                "Unhandled web error for {Method} {Path}",
+                context.Request.Method,
+                context.Request.Path);
+
+            if (context.Response.HasStarted)
+            {
+                throw;
+            }
+
             context.Response.Redirect("/Home/Error?message=Unexpected error occurred. Please try again later.");
         }
     }

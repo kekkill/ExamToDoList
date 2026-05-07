@@ -1,4 +1,4 @@
-namespace InnovateTaskManager.WebPages.Helpers;
+﻿namespace InnovateTaskManager.WebPages.Helpers;
 
 public static class TaskMetadata
 {
@@ -20,6 +20,13 @@ public static class TaskMetadata
         [5] = "Urgent"
     };
 
-    public static string StatusName(int value) => Statuses.TryGetValue(value, out var name) ? name : "Unknown";
-    public static string PriorityName(int value) => Priorities.TryGetValue(value, out var name) ? name : "Unknown";
+    public static string StatusName(int value)
+    {
+        return Statuses.TryGetValue(value, out var name) ? name : "Unknown";
+    }
+
+    public static string PriorityName(int value)
+    {
+        return Priorities.TryGetValue(value, out var name) ? name : "Unknown";
+    }
 }

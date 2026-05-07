@@ -2,19 +2,61 @@
 @{
     ViewData["Title"] = "Register";
 }
-<section class="auth-card">
-    <p class="eyebrow">New user</p>
+
+<section class="auth-card wide">
+    <p class="eyebrow">Worker registration</p>
     <h1>Create account</h1>
-    <form asp-action="Register" method="post" class="form-grid">
-        <div asp-validation-summary="ModelOnly" class="validation"></div>
-        <label>Name <input asp-for="Name" /></label>
-        <span asp-validation-for="Name" class="validation"></span>
-        <label>Email <input asp-for="Email" /></label>
-        <span asp-validation-for="Email" class="validation"></span>
-        <label>Password <input asp-for="Password" type="password" /></label>
-        <span asp-validation-for="Password" class="validation"></span>
-        <button class="button" type="submit">Register</button>
+    <p class="muted">Registration creates a worker account and linked employee profile. After registration, sign in manually.</p>
+
+    <form class="form-grid two" asp-controller="Auth" asp-action="Register" method="post">
+
+        <div asp-validation-summary="ModelOnly" class="validation span-all"></div>
+
+        <label>
+            Email
+            <input asp-for="Email" autocomplete="username" />
+            <span asp-validation-for="Email" class="validation"></span>
+        </label>
+
+        <label>
+            Name
+            <input asp-for="Name" />
+            <span asp-validation-for="Name" class="validation"></span>
+        </label>
+
+        <label>
+            Password
+            <input asp-for="Password" type="password" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="validation"></span>
+        </label>
+
+        <label>
+            Confirm password
+            <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="validation"></span>
+        </label>
+
+        <label>
+            Age
+            <input asp-for="Age" type="number" />
+            <span asp-validation-for="Age" class="validation"></span>
+        </label>
+
+        <label>
+            Speciality
+            <input asp-for="Speciality" />
+            <span asp-validation-for="Speciality" class="validation"></span>
+        </label>
+
+        <label>
+            Employment date
+            <input asp-for="EmploymentDate" type="date" />
+            <span asp-validation-for="EmploymentDate" class="validation"></span>
+        </label>
+
+        <div class="form-actions span-all">
+            <button class="button" type="submit">Register</button>
+            <a class="button secondary" asp-controller="Auth" asp-action="Login">Back to sign in</a>
+        </div>
     </form>
-    <p class="muted">Already registered? <a asp-action="Login">Login</a></p>
 </section>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }

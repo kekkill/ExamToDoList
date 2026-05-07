@@ -2,61 +2,68 @@
 @{
     ViewData["Title"] = "Employees";
 }
-<section class="page-header">
-    <div>
-        <p class="eyebrow">People</p>
-        <h1>Employees</h1>
-    </div>
-    <a class="button" asp-action="Create">New employee</a>
-</section>
 
-<form method="get" class="filter-panel">
-    <input asp-for="Filter.Search" name="Search" placeholder="Name or speciality" />
-    <input asp-for="Filter.AgeFrom" name="AgeFrom" placeholder="Age from" />
-    <input asp-for="Filter.AgeTo" name="AgeTo" placeholder="Age to" />
-    <input asp-for="Filter.EmploymentDateFrom" name="EmploymentDateFrom" type="date" />
-    <input asp-for="Filter.EmploymentDateTo" name="EmploymentDateTo" type="date" />
-    <select asp-for="Filter.SortBy" name="SortBy">
-        <option value="name">Name</option>
-        <option value="age">Age</option>
-        <option value="employmentDate">Employment date</option>
-        <option value="speciality">Speciality</option>
-    </select>
-    <label class="check"><input asp-for="Filter.SortDescending" name="SortDescending" /> Desc</label>
-    <button class="button secondary" type="submit">Search</button>
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Admin workspace</p>
+        <h1>Employees</h1>
+        <p class="muted">Search employees and manage task owners.</p>
+    </div>
+    <a class="button" asp-controller="Employees" asp-action="Create">Create employee</a>
+</header>
+
+<form class="filter-panel" method="get" asp-controller="Employees" asp-action="Index">
+    <input name="search" value="@Model.Filter.Search" placeholder="Search name or speciality" />
+    <input name="ageFrom" value="@Model.Filter.AgeFrom" type="number" placeholder="Age from" />
+    <input name="ageTo" value="@Model.Filter.AgeTo" type="number" placeholder="Age to" />
+    <input name="employmentDateFrom" value="@Model.Filter.EmploymentDateFrom?.ToString("yyyy-MM-dd")" type="date" />
+    <input name="employmentDateTo" value="@Model.Filter.EmploymentDateTo?.ToString("yyyy-MM-dd")" type="date" />
+    <input name="pageSize" value="@Model.Filter.PageSize" type="number" placeholder="Page size" />
+    <button class="button" type="submit">Search</button>
+    <a class="button secondary" asp-controller="Employees" asp-action="Index">Reset</a>
 </form>
 
 <div class="cards-grid">
-@foreach (var employee in Model.Employees.Items)
-{
-    <article class="employee-card">
-        <img class="avatar" src="@(employee.HasAvatar ? Url.Action("Avatar", new { id = employee.Id }) : Url.Content("~/img/avatar-placeholder.svg"))" alt="@employee.Name" />
-        <div>
-            <h2>@employee.Name</h2>
-            <p>@employee.Speciality</p>
-            <p class="muted">@employee.Age years · since @employee.EmploymentDate.ToString("yyyy-MM-dd")</p>
-            <p class="tag">Tasks: @employee.TasksCount</p>
-        </div>
-        <div class="card-actions">
-            <a asp-action="Details" asp-route-id="@employee.Id">Details</a>
-            <a asp-action="Edit" asp-route-id="@employee.Id">Edit</a>
-            <a asp-controller="Tasks" asp-action="Create" asp-route-employeeId="@employee.Id">Add task</a>
-        </div>
-    </article>
-}
+    @foreach (var employee in Model.Employees.Items)
+    {
+        <article class="employee-card">
+            @if (employee.HasAvatar)
+            {
+                <img class="avatar" src="@Url.Action("Avatar", "Employees", new { id = employee.Id })" alt="@employee.Name" />
+            }
+            else
+            {
+                <div class="avatar avatar-placeholder" aria-hidden="true">@InnovateTaskManager.WebPages.Helpers.AvatarHelper.Initials(employee.Name)</div>
+            }
+
+            <div>
+                <h2>@employee.Name</h2>
+                <p class="muted">@employee.Speciality</p>
+                <span class="tag">@employee.Age years</span>
+            </div>
+            <div class="card-actions">
+                <a asp-controller="Employees" asp-action="Details" asp-route-id="@employee.Id">Details</a>
+                <a asp-controller="Employees" asp-action="Edit" asp-route-id="@employee.Id">Edit</a>
+                <a asp-controller="Tasks" asp-action="Create" asp-route-employeeId="@employee.Id">Add task</a>
+                <a class="danger-link" asp-controller="Employees" asp-action="Delete" asp-route-id="@employee.Id">Delete</a>
+            </div>
+        </article>
+    }
 </div>
 
-@if (Model.Employees.TotalPages > 1)
+@if (Model.Employees.Items.Count == 0)
 {
-    <div class="pager">
-        <span>Page @Model.Employees.Page of @Model.Employees.TotalPages</span>
-        @if (Model.Employees.Page > 1)
-        {
-            <a asp-route-page="@(Model.Employees.Page - 1)">Previous</a>
-        }
-        @if (Model.Employees.Page < Model.Employees.TotalPages)
-        {
-            <a asp-route-page="@(Model.Employees.Page + 1)">Next</a>
-        }
-    </div>
+    <section class="empty-state">No employees were found.</section>
 }
+
+<div class="pager">
+    @if (Model.Employees.Page > 1)
+    {
+        <a class="button secondary" asp-controller="Employees" asp-action="Index" asp-route-search="@Model.Filter.Search" asp-route-ageFrom="@Model.Filter.AgeFrom" asp-route-ageTo="@Model.Filter.AgeTo" asp-route-employmentDateFrom="@Model.Filter.EmploymentDateFrom?.ToString("yyyy-MM-dd")" asp-route-employmentDateTo="@Model.Filter.EmploymentDateTo?.ToString("yyyy-MM-dd")" asp-route-page="@(Model.Employees.Page - 1)" asp-route-pageSize="@Model.Filter.PageSize">Previous</a>
+    }
+    <span class="muted">Page @Model.Employees.Page of @Model.Employees.TotalPages</span>
+    @if (Model.Employees.Page < Model.Employees.TotalPages)
+    {
+        <a class="button secondary" asp-controller="Employees" asp-action="Index" asp-route-search="@Model.Filter.Search" asp-route-ageFrom="@Model.Filter.AgeFrom" asp-route-ageTo="@Model.Filter.AgeTo" asp-route-employmentDateFrom="@Model.Filter.EmploymentDateFrom?.ToString("yyyy-MM-dd")" asp-route-employmentDateTo="@Model.Filter.EmploymentDateTo?.ToString("yyyy-MM-dd")" asp-route-page="@(Model.Employees.Page + 1)" asp-route-pageSize="@Model.Filter.PageSize">Next</a>
+    }
+</div>

@@ -2,15 +2,17 @@
 @{
     ViewData["Title"] = "Delete employee";
 }
-<section class="details-card error-card">
-    <div>
-        <p class="eyebrow">Confirm delete</p>
-        <h1>@Model.Name</h1>
-        <p>This employee will be removed. This action cannot be undone.</p>
-        <form method="post" class="form-actions">
-            <input type="hidden" name="id" value="@Model.Id" />
+
+<section class="editor-card error-card">
+    <p class="eyebrow">Delete</p>
+    <h1>Delete @Model.Name?</h1>
+    <p class="muted">This action will remove the employee and related tasks.</p>
+
+    <form asp-controller="Employees" asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="form-actions">
             <button class="button danger" type="submit">Delete</button>
-            <a class="button secondary" asp-action="Index">Cancel</a>
-        </form>
-    </div>
+            <a class="button secondary" asp-controller="Employees" asp-action="Index">Cancel</a>
+        </div>
+    </form>
 </section>

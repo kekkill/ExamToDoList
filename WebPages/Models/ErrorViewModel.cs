@@ -1,9 +1,8 @@
-namespace WebPages.Models
-{
-    public class ErrorViewModel
-    {
-        public string? RequestId { get; set; }
+﻿namespace InnovateTaskManager.WebPages.Models;
 
-        public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
-    }
+public sealed class ErrorViewModel
+{
+    public string Message { get; set; } = "Something went wrong. Please try again.";
+
+    public string? RequestId { get; set; }
 }

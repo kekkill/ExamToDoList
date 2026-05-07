@@ -1,18 +1,52 @@
 @model InnovateTaskManager.WebPages.Models.EmployeeDto
 @{
-    ViewData["Title"] = Model.Name;
+    ViewData["Title"] = "Employee details";
 }
+
 <section class="details-card">
-    <img class="avatar large" src="@(Model.HasAvatar ? Url.Action("Avatar", new { id = Model.Id }) : Url.Content("~/img/avatar-placeholder.svg"))" alt="@Model.Name" />
+    @if (Model.HasAvatar)
+    {
+        <img class="avatar large" src="@Url.Action("Avatar", "Employees", new { id = Model.Id })" alt="@Model.Name" />
+    }
+    else
+    {
+        <div class="avatar large avatar-placeholder" aria-hidden="true">@InnovateTaskManager.WebPages.Helpers.AvatarHelper.Initials(Model.Name)</div>
+    }
+
     <div>
         <p class="eyebrow">Employee</p>
         <h1>@Model.Name</h1>
-        <p>@Model.Speciality</p>
-        <p class="muted">@Model.Age years · employed @Model.EmploymentDate.ToString("yyyy-MM-dd")</p>
+        <p class="muted">@Model.Speciality</p>
+        <p><strong>Age:</strong> @Model.Age</p>
+        <p><strong>Employment date:</strong> @Model.EmploymentDate.ToString("yyyy-MM-dd")</p>
         <div class="form-actions">
-            <a class="button" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
-            <a class="button secondary" asp-controller="Tasks" asp-action="Create" asp-route-employeeId="@Model.Id">Create task</a>
-            <a class="button danger" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+            <a class="button" asp-controller="Employees" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+            <a class="button secondary" asp-controller="Tasks" asp-action="Create" asp-route-employeeId="@Model.Id">Add task</a>
+            <a class="button secondary" asp-controller="Employees" asp-action="Index">Back</a>
         </div>
     </div>
+</section>
+
+<section class="table-card below">
+    <table>
+        <thead>
+            <tr>
+                <th>Task</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Due date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in Model.Tasks)
+            {
+                <tr>
+                    <td>@task.Title</td>
+                    <td>@InnovateTaskManager.WebPages.Helpers.TaskMetadata.StatusName(task.Status)</td>
+                    <td>@InnovateTaskManager.WebPages.Helpers.TaskMetadata.PriorityName(task.Priority)</td>
+                    <td>@(task.DueDate?.ToString("yyyy-MM-dd") ?? "—")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </section>

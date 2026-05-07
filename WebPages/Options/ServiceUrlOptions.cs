@@ -1,4 +1,4 @@
-namespace InnovateTaskManager.WebPages.Options;
+﻿namespace InnovateTaskManager.WebPages.Options;
 
 public sealed class ServiceUrlOptions
 {

@@ -1,0 +1,72 @@
+@model InnovateTaskManager.WebPages.ViewModels.TasksIndexViewModel
+
+<section class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                @if (!Model.IsWorkerMode)
+                {
+                    <th>Employee</th>
+                }
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Due date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in Model.Tasks.Items)
+            {
+                <tr>
+                    <td>
+                        <strong>@task.Title</strong>
+                        @if (!string.IsNullOrWhiteSpace(task.Description))
+                        {
+                            <div class="muted small">@task.Description</div>
+                        }
+                    </td>
+                    @if (!Model.IsWorkerMode)
+                    {
+                        <td>@task.EmployeeName</td>
+                    }
+                    <td>@InnovateTaskManager.WebPages.Helpers.TaskMetadata.StatusName(task.Status)</td>
+                    <td>@InnovateTaskManager.WebPages.Helpers.TaskMetadata.PriorityName(task.Priority)</td>
+                    <td>@(task.DueDate?.ToString("yyyy-MM-dd") ?? "—")</td>
+                    <td class="table-actions">
+                        @if (Model.IsWorkerMode)
+                        {
+                            <a asp-controller="Tasks" asp-action="MyDetails" asp-route-id="@task.Id">Details</a>
+                            <a asp-controller="Tasks" asp-action="MyEdit" asp-route-id="@task.Id">Edit</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id">Details</a>
+                            <a asp-controller="Tasks" asp-action="Edit" asp-route-id="@task.Id">Edit</a>
+                            <a class="danger-link" asp-controller="Tasks" asp-action="Delete" asp-route-id="@task.Id">Delete</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+
+@if (Model.Tasks.Items.Count == 0)
+{
+    <section class="empty-state">No tasks were found.</section>
+}
+
+<div class="pager">
+    @if (Model.Tasks.Page > 1)
+    {
+        var previousAction = Model.IsWorkerMode ? "My" : "Index";
+        <a class="button secondary" asp-controller="Tasks" asp-action="@previousAction" asp-route-search="@Model.Filter.Search" asp-route-employeeId="@Model.Filter.EmployeeId" asp-route-status="@Model.Filter.Status" asp-route-priority="@Model.Filter.Priority" asp-route-dueDateFrom="@Model.Filter.DueDateFrom?.ToString("yyyy-MM-dd")" asp-route-dueDateTo="@Model.Filter.DueDateTo?.ToString("yyyy-MM-dd")" asp-route-page="@(Model.Tasks.Page - 1)" asp-route-pageSize="@Model.Filter.PageSize">Previous</a>
+    }
+    <span class="muted">Page @Model.Tasks.Page of @Model.Tasks.TotalPages</span>
+    @if (Model.Tasks.Page < Model.Tasks.TotalPages)
+    {
+        var nextAction = Model.IsWorkerMode ? "My" : "Index";
+        <a class="button secondary" asp-controller="Tasks" asp-action="@nextAction" asp-route-search="@Model.Filter.Search" asp-route-employeeId="@Model.Filter.EmployeeId" asp-route-status="@Model.Filter.Status" asp-route-priority="@Model.Filter.Priority" asp-route-dueDateFrom="@Model.Filter.DueDateFrom?.ToString("yyyy-MM-dd")" asp-route-dueDateTo="@Model.Filter.DueDateTo?.ToString("yyyy-MM-dd")" asp-route-page="@(Model.Tasks.Page + 1)" asp-route-pageSize="@Model.Filter.PageSize">Next</a>
+    }
+</div>

@@ -1,0 +1,17 @@
+@model InnovateTaskManager.WebPages.Models.TaskEditModel
+@{
+    ViewData["Title"] = "Edit my task";
+}
+
+<section class="editor-card">
+    <p class="eyebrow">My tasks</p>
+    <h1>Edit task</h1>
+
+    <form class="form-grid" asp-controller="Tasks" asp-action="MyEdit" method="post">
+        <partial name="_WorkerTaskForm" model="Model" />
+        <div class="form-actions">
+            <button class="button" type="submit">Save</button>
+            <a class="button secondary" asp-controller="Tasks" asp-action="My">Cancel</a>
+        </div>
+    </form>
+</section>
