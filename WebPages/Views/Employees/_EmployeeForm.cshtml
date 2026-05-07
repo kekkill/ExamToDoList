@@ -1,0 +1,19 @@
+@model InnovateTaskManager.WebPages.Models.EmployeeEditModel
+<form method="post" enctype="multipart/form-data" class="form-grid">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label>Name <input asp-for="Name" /></label>
+    <span asp-validation-for="Name" class="validation"></span>
+    <label>Age <input asp-for="Age" /></label>
+    <span asp-validation-for="Age" class="validation"></span>
+    <label>Speciality <input asp-for="Speciality" /></label>
+    <span asp-validation-for="Speciality" class="validation"></span>
+    <label>Employment date <input asp-for="EmploymentDate" type="date" /></label>
+    <span asp-validation-for="EmploymentDate" class="validation"></span>
+    <label>Avatar <input asp-for="Avatar" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+    <span asp-validation-for="Avatar" class="validation"></span>
+    <div class="form-actions">
+        <button class="button" type="submit">Save</button>
+        <a class="button secondary" asp-action="Index">Cancel</a>
+    </div>
+</form>

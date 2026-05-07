@@ -1,0 +1,18 @@
+@model InnovateTaskManager.WebPages.Models.EmployeeDto
+@{
+    ViewData["Title"] = Model.Name;
+}
+<section class="details-card">
+    <img class="avatar large" src="@(Model.HasAvatar ? Url.Action("Avatar", new { id = Model.Id }) : Url.Content("~/img/avatar-placeholder.svg"))" alt="@Model.Name" />
+    <div>
+        <p class="eyebrow">Employee</p>
+        <h1>@Model.Name</h1>
+        <p>@Model.Speciality</p>
+        <p class="muted">@Model.Age years · employed @Model.EmploymentDate.ToString("yyyy-MM-dd")</p>
+        <div class="form-actions">
+            <a class="button" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+            <a class="button secondary" asp-controller="Tasks" asp-action="Create" asp-route-employeeId="@Model.Id">Create task</a>
+            <a class="button danger" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+        </div>
+    </div>
+</section>

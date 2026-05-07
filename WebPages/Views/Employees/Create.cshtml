@@ -1,0 +1,9 @@
+@model InnovateTaskManager.WebPages.Models.EmployeeEditModel
+@{
+    ViewData["Title"] = "Create employee";
+}
+<section class="editor-card">
+    <h1>Create employee</h1>
+    <partial name="_EmployeeForm" model="Model" />
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

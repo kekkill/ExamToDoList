@@ -5,7 +5,6 @@ using Api.Domain.Entities;
 using Api.Domain.Enums;
 using Api.Dtos.Auth;
 using Moq;
-using Xunit;
 
 namespace Tests;
 

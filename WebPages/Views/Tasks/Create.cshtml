@@ -1,0 +1,9 @@
+@model InnovateTaskManager.WebPages.Models.TaskEditModel
+@{
+    ViewData["Title"] = "Create task";
+}
+<section class="editor-card">
+    <h1>Create task</h1>
+    <partial name="_TaskForm" model="Model" />
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -3,7 +3,6 @@ using Api.Application.Services;
 using Api.Domain.Entities;
 using Api.Dtos.Employees;
 using Moq;
-using Xunit;
 
 namespace Tests;
 

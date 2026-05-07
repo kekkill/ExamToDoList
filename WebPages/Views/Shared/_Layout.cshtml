@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Innovate Task Manager</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <a class="brand" asp-controller="Employees" asp-action="Index">
+                <span class="brand-mark">IT</span>
+                <span>Innovate<br />Task Manager</span>
+            </a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <nav class="nav">
+                    <a asp-controller="Employees" asp-action="Index">Employees</a>
+                    <a asp-controller="Tasks" asp-action="Index">Tasks</a>
+                </nav>
+                <form asp-controller="Auth" asp-action="Logout" method="post" class="logout-form">
+                    <span class="user-name">@User.Identity?.Name</span>
+                    <button class="link-button" type="submit">Logout</button>
+                </form>
+            }
+        </aside>
+        <main class="content">
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

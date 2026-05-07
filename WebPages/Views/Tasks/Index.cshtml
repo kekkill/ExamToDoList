@@ -1,0 +1,63 @@
+@model InnovateTaskManager.WebPages.ViewModels.TasksIndexViewModel
+@{
+    ViewData["Title"] = "Tasks";
+}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Work</p>
+        <h1>Tasks</h1>
+    </div>
+    <a class="button" asp-action="Create">New task</a>
+</section>
+
+<form method="get" class="filter-panel">
+    <input asp-for="Filter.Search" name="Search" placeholder="Title or description" />
+    <select asp-for="Filter.EmployeeId" name="EmployeeId">
+        <option value="">All employees</option>
+        @foreach (var employee in Model.Employees)
+        {
+            <option value="@employee.Id">@employee.Name</option>
+        }
+    </select>
+    <select asp-for="Filter.Status" name="Status">
+        <option value="">All statuses</option>
+        @foreach (var item in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Statuses)
+        {
+            <option value="@item.Key">@item.Value</option>
+        }
+    </select>
+    <select asp-for="Filter.Priority" name="Priority">
+        <option value="">All priorities</option>
+        @foreach (var item in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Priorities)
+        {
+            <option value="@item.Key">@item.Value</option>
+        }
+    </select>
+    <input asp-for="Filter.DueDateFrom" name="DueDateFrom" type="date" />
+    <input asp-for="Filter.DueDateTo" name="DueDateTo" type="date" />
+    <button class="button secondary" type="submit">Search</button>
+</form>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr><th>Title</th><th>Employee</th><th>Status</th><th>Priority</th><th>Due</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var task in Model.Tasks.Items)
+        {
+            <tr>
+                <td>@task.Title</td>
+                <td>@task.EmployeeName</td>
+                <td><span class="tag">@(InnovateTaskManager.WebPages.Helpers.TaskMetadata.StatusName(task.Status))</span></td>
+                <td>@(InnovateTaskManager.WebPages.Helpers.TaskMetadata.PriorityName(task.Priority))</td>
+                <td>@(task.DueDate?.ToString("yyyy-MM-dd") ?? "—")</td>
+                <td class="table-actions">
+                    <a asp-action="Details" asp-route-id="@task.Id">Details</a>
+                    <a asp-action="Edit" asp-route-id="@task.Id">Edit</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

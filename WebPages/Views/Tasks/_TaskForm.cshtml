@@ -1,0 +1,45 @@
+@model InnovateTaskManager.WebPages.Models.TaskEditModel
+@{
+    IReadOnlyList<InnovateTaskManager.WebPages.Models.EmployeeDto> employees =
+        ViewBag.Employees as IReadOnlyList<InnovateTaskManager.WebPages.Models.EmployeeDto>
+        ?? Array.Empty<InnovateTaskManager.WebPages.Models.EmployeeDto>();
+}
+<form method="post" class="form-grid">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label>Title <input asp-for="Title" /></label>
+    <span asp-validation-for="Title" class="validation"></span>
+    <label>Description <textarea asp-for="Description" rows="5"></textarea></label>
+    <span asp-validation-for="Description" class="validation"></span>
+    <label>Employee
+        <select asp-for="EmployeeId">
+            <option value="">Choose employee</option>
+            @foreach (var employee in employees)
+            {
+                <option value="@employee.Id">@employee.Name</option>
+            }
+        </select>
+    </label>
+    <span asp-validation-for="EmployeeId" class="validation"></span>
+    <label>Status
+        <select asp-for="Status">
+            @foreach (var item in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Statuses)
+            {
+                <option value="@item.Key">@item.Value</option>
+            }
+        </select>
+    </label>
+    <label>Priority
+        <select asp-for="Priority">
+            @foreach (var item in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Priorities)
+            {
+                <option value="@item.Key">@item.Value</option>
+            }
+        </select>
+    </label>
+    <label>Due date <input asp-for="DueDate" type="date" /></label>
+    <div class="form-actions">
+        <button class="button" type="submit">Save</button>
+        <a class="button secondary" asp-action="Index">Cancel</a>
+    </div>
+</form>

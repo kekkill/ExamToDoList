@@ -1,0 +1,18 @@
+@model InnovateTaskManager.WebPages.Models.EmployeeTaskDto
+@{
+    ViewData["Title"] = Model.Title;
+}
+<section class="details-card">
+    <div>
+        <p class="eyebrow">Task</p>
+        <h1>@Model.Title</h1>
+        <p>@Model.Description</p>
+        <p class="muted">Employee: @Model.EmployeeName</p>
+        <p><span class="tag">@(InnovateTaskManager.WebPages.Helpers.TaskMetadata.StatusName(Model.Status))</span> · @(InnovateTaskManager.WebPages.Helpers.TaskMetadata.PriorityName(Model.Priority))</p>
+        <p class="muted">Due: @(Model.DueDate?.ToString("yyyy-MM-dd") ?? "No deadline")</p>
+        <div class="form-actions">
+            <a class="button" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+            <a class="button danger" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+        </div>
+    </div>
+</section>

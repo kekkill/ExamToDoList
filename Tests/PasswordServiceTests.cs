@@ -1,5 +1,4 @@
 using Api.Application.Security;
-using Xunit;
 
 namespace Tests;
 
