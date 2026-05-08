@@ -1,0 +1,65 @@
+@model InnovateTaskManager.WebPages.ViewModels.TasksIndexViewModel
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Admin workspace</p>
+        <h1>Tasks</h1>
+        <p class="muted">Search and manage all employee tasks.</p>
+    </div>
+    <a class="button" asp-controller="Tasks" asp-action="Create">Create task</a>
+</header>
+
+<form class="filter-panel" method="get" asp-controller="Tasks" asp-action="Index">
+    <input name="search" value="@Model.Filter.Search" placeholder="Search title or description" />
+    <select name="employeeId">
+        <option value="">All employees</option>
+        @foreach (var employee in Model.Employees)
+        {
+            if (Model.Filter.EmployeeId == employee.Id)
+            {
+                <option value="@employee.Id" selected>@employee.Name</option>
+            }
+            else
+            {
+                <option value="@employee.Id">@employee.Name</option>
+            }
+        }
+    </select>
+    <select name="status">
+        <option value="">All statuses</option>
+        @foreach (var status in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Statuses)
+        {
+            if (Model.Filter.Status == status.Key)
+            {
+                <option value="@status.Key" selected>@status.Value</option>
+            }
+            else
+            {
+                <option value="@status.Key">@status.Value</option>
+            }
+        }
+    </select>
+    <select name="priority">
+        <option value="">All priorities</option>
+        @foreach (var priority in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Priorities)
+        {
+            if (Model.Filter.Priority == priority.Key)
+            {
+                <option value="@priority.Key" selected>@priority.Value</option>
+            }
+            else
+            {
+                <option value="@priority.Key">@priority.Value</option>
+            }
+        }
+    </select>
+    <input name="dueDateFrom" value="@Model.Filter.DueDateFrom?.ToString("yyyy-MM-dd")" type="date" />
+    <input name="dueDateTo" value="@Model.Filter.DueDateTo?.ToString("yyyy-MM-dd")" type="date" />
+    <button class="button" type="submit">Search</button>
+    <a class="button secondary" asp-controller="Tasks" asp-action="Index">Reset</a>
+</form>
+
+<partial name="_TasksTable" model="Model" />

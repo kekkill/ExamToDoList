@@ -1,0 +1,18 @@
+@model InnovateTaskManager.WebPages.Models.EmployeeEditModel
+@{
+    ViewData["Title"] = "Edit employee";
+}
+
+<section class="editor-card">
+    <p class="eyebrow">Employees</p>
+    <h1>Edit employee</h1>
+
+    <form class="form-grid" asp-controller="Employees" asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input asp-for="Id" type="hidden" />
+        <partial name="_EmployeeForm" model="Model" />
+        <div class="form-actions">
+            <button class="button" type="submit">Save</button>
+            <a class="button secondary" asp-controller="Employees" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>
