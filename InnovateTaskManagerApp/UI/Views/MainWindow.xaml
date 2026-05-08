@@ -1,0 +1,152 @@
+<Window x:Class="Client.UI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:Client.Resources"
+        xmlns:views="clr-namespace:Client.UI.Views"
+        Title="{x:Static res:Strings.App_Title}"
+        Height="720"
+        Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Border DockPanel.Dock="Top"
+                Background="#1F2937"
+                Padding="16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{x:Static res:Strings.App_Title}"
+                           Foreground="White"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="1"
+                           Text="{Binding CurrentUserEmail}"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="0,0,16,0"/>
+
+                <Button Grid.Column="2"
+                        Content="{x:Static res:Strings.Common_Logout}"
+                        Width="90"
+                        Height="32"
+                        Command="{Binding LogoutCommand}"/>
+            </Grid>
+        </Border>
+
+        <TabControl x:Name="MainTabs"
+                    Margin="12">
+            <TabItem x:Name="AdminTasksTab"
+                     Header="{x:Static res:Strings.Common_Tasks}">
+                <views:TasksView DataContext="{Binding Tasks}"/>
+            </TabItem>
+
+            <TabItem x:Name="EmployeesTab"
+                     Header="{x:Static res:Strings.Common_Employees}">
+                <views:EmployeesView DataContext="{Binding Employees}"/>
+            </TabItem>
+
+            <TabItem x:Name="WorkerTasksTab"
+                     Header="{x:Static res:Strings.Common_MyTasks}">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0"
+                            BorderBrush="#D1D5DB"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12"
+                            Margin="0,0,0,10">
+                        <WrapPanel VerticalAlignment="Center">
+                            <TextBox Width="300"
+                                     Height="32"
+                                     Margin="0,0,8,0"
+                                     VerticalContentAlignment="Center"
+                                     Text="{Binding MyTasks.SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <ComboBox Width="145"
+                                      Height="32"
+                                      Margin="0,0,8,0"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                                      ItemsSource="{Binding MyTasks.SearchStatusOptions}"
+                                      SelectedValue="{Binding MyTasks.SelectedSearchStatus}"/>
+
+                            <ComboBox Width="145"
+                                      Height="32"
+                                      Margin="0,0,8,0"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                                      ItemsSource="{Binding MyTasks.SearchPriorityOptions}"
+                                      SelectedValue="{Binding MyTasks.SelectedSearchPriority}"/>
+
+                            <Button Content="{x:Static res:Strings.Common_Search}"
+                                    Width="100"
+                                    Height="32"
+                                    Command="{Binding MyTasks.SearchCommand}"/>
+                        </WrapPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding MyTasks.Tasks}"
+                              SelectedItem="{Binding MyTasks.SelectedTask}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{x:Static res:Strings.Common_Task}"
+                                                Binding="{Binding Title}"
+                                                Width="220"/>
+
+                            <DataGridTextColumn Header="{x:Static res:Strings.Common_DueDate}"
+                                                Binding="{Binding DueDate, StringFormat=d}"
+                                                Width="110"/>
+
+                            <DataGridTextColumn Header="{x:Static res:Strings.Common_Status}"
+                                                Binding="{Binding StatusName, Mode=OneWay}"
+                                                Width="120"/>
+
+                            <DataGridTextColumn Header="{x:Static res:Strings.Common_Priority}"
+                                                Binding="{Binding PriorityName, Mode=OneWay}"
+                                                Width="100"/>
+
+                            <DataGridTextColumn Header="{x:Static res:Strings.Common_Description}"
+                                                Binding="{Binding Description}"
+                                                Width="*"/>
+
+                            <DataGridTemplateColumn Header="{x:Static res:Strings.Common_Actions}" Width="115">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal"
+                                                    HorizontalAlignment="Center">
+                                            <Button Content="{x:Static res:Strings.Common_Info}"
+                                                    Width="46"
+                                                    Height="26"
+                                                    Margin="0,0,5,0"
+                                                    Command="{Binding DataContext.MyTasks.ShowInfoCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"/>
+
+                                            <Button Content="{x:Static res:Strings.Common_Edit}"
+                                                    Width="44"
+                                                    Height="26"
+                                                    Command="{Binding DataContext.MyTasks.EditTaskCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

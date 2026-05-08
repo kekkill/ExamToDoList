@@ -1,0 +1,18 @@
+@model InnovateTaskManager.WebPages.Models.EmployeeTaskDto
+@{
+    ViewData["Title"] = "Delete task";
+}
+
+<section class="editor-card error-card">
+    <p class="eyebrow">Delete</p>
+    <h1>Delete @Model.Title?</h1>
+    <p class="muted">This action cannot be undone.</p>
+
+    <form asp-controller="Tasks" asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="form-actions">
+            <button class="button danger" type="submit">Delete</button>
+            <a class="button secondary" asp-controller="Tasks" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>

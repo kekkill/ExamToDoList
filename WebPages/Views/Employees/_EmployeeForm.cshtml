@@ -1,0 +1,54 @@
+@model InnovateTaskManager.WebPages.Models.EmployeeEditModel
+
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+
+<label>
+    Name
+    <input asp-for="Name" />
+    <span asp-validation-for="Name" class="validation"></span>
+</label>
+
+<label>
+    Age
+    <input asp-for="Age" type="number" />
+    <span asp-validation-for="Age" class="validation"></span>
+</label>
+
+<label>
+    Speciality
+    <input asp-for="Speciality" />
+    <span asp-validation-for="Speciality" class="validation"></span>
+</label>
+
+<label>
+    Employment date
+    <input asp-for="EmploymentDate" type="date" />
+    <span asp-validation-for="EmploymentDate" class="validation"></span>
+</label>
+
+<label>
+    Avatar
+    <input asp-for="Avatar" type="file" accept="image/png,image/jpeg,image/bmp,image/gif,image/webp" />
+    <span asp-validation-for="Avatar" class="validation"></span>
+    <span class="muted small">Allowed: png, jpg, jpeg, bmp, gif, webp. Maximum size: 2 MB.</span>
+</label>
+<script>
+    console.log("Employee form loaded");
+
+    const avatarInput = document.getElementById("avatarInput");
+
+    if (avatarInput) {
+        avatarInput.addEventListener("change", function () {
+            const file = avatarInput.files && avatarInput.files.length > 0
+                ? avatarInput.files[0]
+                : null;
+
+            console.log("Avatar input changed", {
+                hasFile: !!file,
+                name: file ? file.name : null,
+                size: file ? file.size : null,
+                type: file ? file.type : null
+            });
+        });
+    }
+</script>
