@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<section class="hero-card error-card">
+    <p class="eyebrow">Access denied</p>
+    <h1>You do not have permission</h1>
+    <p class="muted">This page is not available for your account role.</p>
+
+    <div class="form-actions">
+        @if (User.IsInRole("Worker"))
+        {
+            <a class="button" asp-controller="Tasks" asp-action="My">Go to my tasks</a>
+        }
+        else if (User.IsInRole("Admin"))
+        {
+            <a class="button" asp-controller="Employees" asp-action="Index">Go to employees</a>
+        }
+        else
+        {
+            <a class="button" asp-controller="Auth" asp-action="Login">Sign in</a>
+        }
+    </div>
+</section>

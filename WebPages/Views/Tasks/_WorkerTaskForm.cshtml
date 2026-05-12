@@ -1,0 +1,59 @@
+@model InnovateTaskManager.WebPages.Models.TaskEditModel
+
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<input asp-for="Id" type="hidden" />
+<input asp-for="EmployeeId" type="hidden" />
+
+<label>
+    Title
+    <input asp-for="Title" readonly />
+    <span asp-validation-for="Title" class="validation"></span>
+</label>
+
+<label>
+    Description
+    <textarea asp-for="Description" rows="5"></textarea>
+    <span asp-validation-for="Description" class="validation"></span>
+</label>
+
+<label>
+    Due date
+    <input asp-for="DueDate" type="date" />
+    <span asp-validation-for="DueDate" class="validation"></span>
+</label>
+
+<label>
+    Status
+    <select asp-for="Status">
+        @foreach (var status in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Statuses)
+        {
+            if (Model.Status == status.Key)
+            {
+                <option value="@status.Key" selected>@status.Value</option>
+            }
+            else
+            {
+                <option value="@status.Key">@status.Value</option>
+            }
+        }
+    </select>
+    <span asp-validation-for="Status" class="validation"></span>
+</label>
+
+<label>
+    Priority
+    <select asp-for="Priority">
+        @foreach (var priority in InnovateTaskManager.WebPages.Helpers.TaskMetadata.Priorities)
+        {
+            if (Model.Priority == priority.Key)
+            {
+                <option value="@priority.Key" selected>@priority.Value</option>
+            }
+            else
+            {
+                <option value="@priority.Key">@priority.Value</option>
+            }
+        }
+    </select>
+    <span asp-validation-for="Priority" class="validation"></span>
+</label>

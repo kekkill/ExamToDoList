@@ -1,0 +1,19 @@
+@model InnovateTaskManager.WebPages.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="hero-card error-card">
+    <p class="eyebrow">Error</p>
+    <h1>Something went wrong</h1>
+    <p class="muted">@Model.Message</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.RequestId))
+    {
+        <p class="muted small">Request id: @Model.RequestId</p>
+    }
+
+    <div class="form-actions">
+        <a class="button secondary" asp-controller="Home" asp-action="Index">Back to app</a>
+    </div>
+</section>

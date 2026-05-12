@@ -1,0 +1,18 @@
+@model InnovateTaskManager.WebPages.Models.EmployeeDto
+@{
+    ViewData["Title"] = "Delete employee";
+}
+
+<section class="editor-card error-card">
+    <p class="eyebrow">Delete</p>
+    <h1>Delete @Model.Name?</h1>
+    <p class="muted">This action will remove the employee and related tasks.</p>
+
+    <form asp-controller="Employees" asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="form-actions">
+            <button class="button danger" type="submit">Delete</button>
+            <a class="button secondary" asp-controller="Employees" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>
