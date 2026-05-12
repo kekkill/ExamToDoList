@@ -33,8 +33,7 @@ public sealed class AuthDbContext : DbContext
                 .HasMaxLength(500);
 
             entity.Property(x => x.Role)
-                .IsRequired()
-                .HasConversion<string>();
+                .IsRequired();
 
             entity.Property(x => x.EmployeeId);
 

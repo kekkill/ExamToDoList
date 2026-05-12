@@ -21,6 +21,7 @@
     <Folder Include="Application\Security\" />
     <Folder Include="Domain\Enums\" />
     <Folder Include="Dtos\Auth\" />
+    <Folder Include="Dtos\Internal\" />
   </ItemGroup>
 
 </Project>
